@@ -1,7 +1,7 @@
 #ifndef SCHEDULER_H
 #define SCHEDULER_H
 
-#include "node.h"
+#include "task.h"
 #include "list.h"
 
 void fcfs(struct DoublyLinkedList*);
