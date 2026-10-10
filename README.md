@@ -58,7 +58,7 @@ struct ProcessNode {
 
 ---
 
-## Structure: **Linked List Manager**
+## Structure: **Ready Queue**
 
 ```c
 struct DoublyLinkedList {
