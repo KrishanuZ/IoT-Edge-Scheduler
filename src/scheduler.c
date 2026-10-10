@@ -7,22 +7,22 @@ void fcfs(struct DoublyLinkedList *readyQueue) {
 
     unsigned int current_tick = 0;
 
-    struct ProcessNode *currProcess = readyQueue->head->next;
+    struct SensorTask *currTask = readyQueue->head->next;
 
-    while (currProcess != readyQueue->tail) {
-        if(current_tick < currProcess->at) {
-            current_tick += currProcess->at;
+    while (currTask != readyQueue->tail) {
+        if(current_tick < currTask->at) {
+            current_tick += currTask->at;
         }
 
-        current_tick = current_tick + currProcess->bt; // Complete the Process
-        currProcess->ct = current_tick; // Update current tick
+        current_tick = current_tick + currTask->bt; // Complete the Process
+        currTask->ct = current_tick; // Update current tick
 
         // Update time netrics
-        currProcess->tat = currProcess->ct - currProcess->at; 
-        currProcess->wt = currProcess->tat - currProcess->bt;
+        currTask->tat = currTask->ct - currTask->at; 
+        currTask->wt = currTask->tat - currTask->bt;
 
         // Traverse to next node
-        currProcess = currProcess->next;
+        currTask = currTask->next;
     }
 }
 
