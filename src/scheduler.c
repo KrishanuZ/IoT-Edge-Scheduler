@@ -27,7 +27,7 @@ void fcfs(struct DoublyLinkedList *readyQueue) {
 }
 
 void sjf(struct DoublyLinkedList *readyQueue) {
-    if (!readyQueue || checkEmptyList(readyQueue)) {
+    if (!readyQueue || checkEmptyList(readyQueue)) { // Undefined vehavior/ Empty List
         return;
     }
 
