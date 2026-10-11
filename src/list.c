@@ -187,16 +187,16 @@ void sortByBurst(struct DoublyLinkedList *list) {
         return;
     }
     
-    // Insertion Sort:
-    struct SensorTask *currTask = list->head->next->next; // From 2nd task
-
+     // Insertion Sort:
+    struct SensorTask *currTask = list->head->next->next; // Starting from second node
+ 
     while (currTask != list->tail) {
-        struct SensorTask *j = currTask;
+        struct SensorTask *j = currTask; // j iterator is at currTask(2nd Task)
+        struct SensorTask *nextTask = currTask->next; // Storing the 3rd Task
 
-        while (j->prev != list->head && j->bt < j->prev->bt) { // Checking by 'bt`
-            swapTask(j, j->prev);
-            j = j->prev;
+        while (j->prev != list->head && j->bt < j->prev->bt) {
+            swapTask(j->prev, j); // (left, right)
         }
-        currTask = currTask->next;
+        currTask = nextTask; // Onto the next Process
     }
 }
