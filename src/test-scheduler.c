@@ -59,7 +59,7 @@ void test_sort() {
     }
 
     printf("\nSorting By Arrival Time:\n");
-    sortByBurst(readyQueue);
+    sortByArrival(readyQueue);
     displayList(readyQueue);
 
     printf("\nSorting By Burst Time:\n");
