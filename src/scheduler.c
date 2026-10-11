@@ -1,5 +1,6 @@
 #include "scheduler.h"
-#define INT_MAX 
+#include <limits.h>
+
 void fcfs(struct DoublyLinkedList *readyQueue) {
     if (!readyQueue || checkEmptyList(readyQueue)) {
         return;
@@ -44,6 +45,7 @@ void sjf(struct DoublyLinkedList *readyQueue) {
     while (completed_processes != total_processes) {
         struct SensorTask* currTask = readyQueue->head->next;
         struct SensorTask *shortestTask = NULL; // We iterate and find the task
+        unsigned int min_burst_time = UINT_MAX; // Unsigned_INT MAX(Using it from <limits.h>)
     }
 
     
