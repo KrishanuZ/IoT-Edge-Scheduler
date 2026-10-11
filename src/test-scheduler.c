@@ -30,7 +30,7 @@ void test_fcfs (struct DoublyLinkedList *readyQueue) {
 }
 
 void test_sort() {
-    struct DoublyLinkedList *readyQueue = initialize_task();
+    struct DoublyLinkedList *readyQueue = createList();
 
     if(!readyQueue || checkEmptyList(readyQueue)) {
         return;
