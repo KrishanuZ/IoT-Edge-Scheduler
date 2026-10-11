@@ -1,11 +1,10 @@
 #include "scheduler.h"
-
+#define INT_MAX 
 void fcfs(struct DoublyLinkedList *readyQueue) {
     if (!readyQueue || checkEmptyList(readyQueue)) {
         return;
     }
 
-    // Assumption: Processes are already sorted according to Arrival Time
     unsigned int current_tick = 0;
 
     struct SensorTask *currTask = readyQueue->head->next;
@@ -34,9 +33,17 @@ void sjf(struct DoublyLinkedList *readyQueue) {
 
     // Assumption: Processes are already sorted according to Arrival Time
     unsigned int current_tick = 0;
+    size_t completed_processes = 0;
+    size_t total_processes = readyQueue->length;
 
     if(current_tick < readyQueue->head->next->at) { // Skip to the first task
         current_tick += readyQueue->head->next->at;
+    }
+
+    // Since processes get priority by burst,
+    while (completed_processes != total_processes) {
+        struct SensorTask* currTask = readyQueue->head->next;
+        struct SensorTask *shortestTask = NULL; // We iterate and find the task
     }
 
     
