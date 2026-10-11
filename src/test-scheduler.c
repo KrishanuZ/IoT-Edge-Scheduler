@@ -36,12 +36,12 @@ void test_sort_arrival() {
         return;
     }
 
-    struct ProcessNode *p1 = createNode(1, 0, 1);
-    struct ProcessNode *p2 = createNode(2, 2, 5);
-    struct ProcessNode *p3 = createNode(3, 5, 1);
-    struct ProcessNode *p4 = createNode(4, 1, 2);
-    struct ProcessNode *p5 = createNode(5, 4, 7);
-    struct ProcessNode *p6 = createNode(6, 2, 1);
+    struct ProcessNode *p1 = createTask(1, "Task 1", 0, 1);
+    struct ProcessNode *p2 = createTask(2, "Task 2", 2, 5);
+    struct ProcessNode *p3 = createTask(3, "Task 3", 5, 1);
+    struct ProcessNode *p4 = createTask(4, "Task 4", 1, 2);
+    struct ProcessNode *p5 = createTask(5, "Task 5", 4, 7);
+    struct ProcessNode *p6 = createTask(6, "Task 6", 2, 1);
 
     push_back(readyQueue, p1);
     push_back(readyQueue, p2);
@@ -76,12 +76,12 @@ void test_sort_burst() {
         return;
     }
 
-    struct ProcessNode *p1 = createNode(1, 0, 1);
-    struct ProcessNode *p2 = createNode(2, 2, 5);
-    struct ProcessNode *p3 = createNode(3, 5, 1);
-    struct ProcessNode *p4 = createNode(4, 1, 2);
-    struct ProcessNode *p5 = createNode(5, 4, 7);
-    struct ProcessNode *p6 = createNode(6, 2, 1);
+    struct ProcessNode *p1 = createTask(1, "Task 1", 0, 1);
+    struct ProcessNode *p2 = createTask(2, "Task 2", 2, 5);
+    struct ProcessNode *p3 = createTask(3, "Task 3", 5, 1);
+    struct ProcessNode *p4 = createTask(4, "Task 4", 1, 2);
+    struct ProcessNode *p5 = createTask(5, "Task 5", 4, 7);
+    struct ProcessNode *p6 = createTask(6, "Task 6", 2, 1);
 
     push_back(readyQueue, p1);
     push_back(readyQueue, p2);
