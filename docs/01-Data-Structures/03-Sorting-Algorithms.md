@@ -1,4 +1,19 @@
-# Algorithms for Scheduler
+# Sorting
+
+## Sorting Algorithm Used: **Insertion Sort**
+
+### Helper function
+
+  ```c
+  void swapTask(struct SensorTask *a, struct SensorTask *b)
+   ```
+
+* **Concept**: Swaps two Tasks. Rewires the links using `leftBound` and `rightBound`.
+* **Output**: No output as wiring is internal.
+* **Time Complexity**: `O(1)`
+* **Space Complexity**: `O(1)`
+
+### Core Functions
 
 1. ```c
     void sortByArrival(struct DoublyLinkedList*)
