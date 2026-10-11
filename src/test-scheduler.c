@@ -2,22 +2,22 @@
 
 #include <stdio.h>
 
-struct DoublyLinkedList *initialize_task() {
-    struct DoublyLinkedList *readyQueue = createList();
+// struct DoublyLinkedList *initialize_task() {
+//     struct DoublyLinkedList *readyQueue = createList();
 
-    if (!readyQueue) {
-        printf("Memory Allocation for ReadyQueue has failed.\n");
-        return NULL;
-    }
+//     if (!readyQueue) {
+//         printf("Memory Allocation for ReadyQueue has failed.\n");
+//         return NULL;
+//     }
 
-    struct SensorTask *task[5];
+//     struct SensorTask *task[5];
 
-    for(int i = 0; i < 5; i++) {
-        task[i] = createTask(i + 1, "Test Task", i, i + 1);
-        push_back(readyQueue, task[i]);
-    }
-    return readyQueue;
-}
+//     for(int i = 0; i < 5; i++) {
+//         task[i] = createTask(i + 1, "Test Task", i, i + 1);
+//         push_back(readyQueue, task[i]);
+//     }
+//     return readyQueue;
+// }
 
 void test_fcfs (struct DoublyLinkedList *readyQueue) {
     if(!readyQueue || checkEmptyList(readyQueue)) {
@@ -70,11 +70,11 @@ void test_sort() {
 }
 
 int main() {
-    struct DoublyLinkedList *readyQueue = initialize_task();
+    // struct DoublyLinkedList *readyQueue = initialize_task();
 
-    if(!readyQueue || checkEmptyList(readyQueue)) {
-        return 1;
-    }
+    // if(!readyQueue || checkEmptyList(readyQueue)) {
+    //     return 1;
+    // }
     
     // test_fcfs(readyQueue);
     test_sort();
