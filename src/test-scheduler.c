@@ -2,7 +2,7 @@
 
 #include <stdio.h>
 
-struct DoublyLinkedList *initialize_process() {
+struct DoublyLinkedList *initialize_task() {
     struct DoublyLinkedList *readyQueue = createList();
 
     if (!readyQueue) {
@@ -10,13 +10,12 @@ struct DoublyLinkedList *initialize_process() {
         return NULL;
     }
 
-    struct ProcessNode *process[5];
+    struct ProcessNode *task[5];
 
     for(int i = 0; i < 5; i++) {
-        process[i] = createNode(i + 1, i, i + 1);
-        push_back(readyQueue, process[i]);
+        task[i] = createTask(i + 1, "Test Task", i, i + 1);
+        push_back(readyQueue, task[i]);
     }
-
     return readyQueue;
 }
 
@@ -30,7 +29,7 @@ void test_fcfs (struct DoublyLinkedList *readyQueue) {
     displayList(readyQueue);
 }
 
-void test_sort() {
+void test_sort_arrival() {
     struct DoublyLinkedList *readyQueue = initialize_process();
 
     if(!readyQueue || checkEmptyList(readyQueue)) {
@@ -79,7 +78,7 @@ int main() {
     */
 
     // test_fcfs(readyQueue);
-    test_sort();
+    // test_sort_arrival();
 
     // readyQueue = destroyList(readyQueue);
     
