@@ -144,31 +144,21 @@ void displayList(struct DoublyLinkedList *list) {
     }
 }
 
-void swapProcess(struct SensorTask *a, struct SensorTask *b) {
-    // Storing 'a' in temp
-    pid_t temp_id = a->tid;
-    unsigned int temp_at = a->at;
-    unsigned int temp_bt = a->bt;
-    unsigned int temp_ct = a->ct;
-    unsigned int temp_rt = a->rt;
-    unsigned int temp_tat = a->tat;
-    unsigned int temp_wt = a->wt;
+void swapTask(struct SensorTask *a, struct SensorTask *b) {
+    
+    // Storing extreme bounds
+    struct SensorTask* leftBound = a->prev;
+    struct SensorTask* rightBound = b->next;
 
-    a->tid = b->tid;
-    a->at = b->at;
-    a->bt = b->bt;
-    a->ct = b->ct;
-    a->rt = b->rt;
-    a->tat = b->tat;
-    a->wt = b->wt;
+    // Keep on stitching as I proceed
+    leftBound->next = b;
+    b->prev = leftBound;
 
-    b->tid = temp_id;
-    b->at = temp_at;
-    b->bt = temp_bt;
-    b->ct = temp_ct;
-    b->rt = temp_rt;
-    b->tat = temp_tat;
-    b->wt = temp_wt;
+    b->next = a;
+    a->prev = b;
+
+    a->next = rightBound;
+    rightBound->prev = a;
 }
 
 void sortByArrival(struct DoublyLinkedList *list) {
@@ -179,15 +169,15 @@ void sortByArrival(struct DoublyLinkedList *list) {
 
     // Insertion Sort:
     struct SensorTask *currTask = list->head->next->next; // Starting from second node
-
+ 
     while (currTask != list->tail) {
-        struct SensorTask *j = currTask; // Storing the current Process
+        struct SensorTask *j = currTask; // j iterator is at currTask(2nd Task)
+        struct SensorTask *nextTask = currTask->next; // Storing the 3rd Task
 
         while (j->prev != list->head && j->at < j->prev->at) {
-            swapProcess(j, j->prev);
-            j = j->prev;
+            swapTask(j->prev, j); // (left, right)
         }
-        currTask = currTask->next; // Onto the next Process
+        currTask = nextTask; // Onto the next Process
     }
 }
 
@@ -197,16 +187,16 @@ void sortByBurst(struct DoublyLinkedList *list) {
         return;
     }
     
-    // Insertion Sort:
-    struct SensorTask *currTask = list->head->next->next; // From 2nd task
-
+     // Insertion Sort:
+    struct SensorTask *currTask = list->head->next->next; // Starting from second node
+ 
     while (currTask != list->tail) {
-        struct SensorTask *j = currTask;
+        struct SensorTask *j = currTask; // j iterator is at currTask(2nd Task)
+        struct SensorTask *nextTask = currTask->next; // Storing the 3rd Task
 
-        while (j->prev != list->head && j->bt < j->prev->bt) { // Checking by 'bt`
-            swapProcess(j, j->prev);
-            j = j->prev;
+        while (j->prev != list->head && j->bt < j->prev->bt) {
+            swapTask(j->prev, j); // (left, right)
         }
-        currTask = currTask->next;
+        currTask = nextTask; // Onto the next Process
     }
 }

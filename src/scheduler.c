@@ -34,7 +34,7 @@ void sjf(struct DoublyLinkedList *readyQueue) {
     // Assumption: Processes are already sorted according to Arrival Time
     unsigned int current_tick = 0;
 
-    if(current_tick < readyQueue->head->next->at) { // Skip
+    if(current_tick < readyQueue->head->next->at) { // Skip to the first task
         current_tick += readyQueue->head->next->at;
     }
 
