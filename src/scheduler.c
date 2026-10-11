@@ -5,6 +5,7 @@ void fcfs(struct DoublyLinkedList *readyQueue) {
         return;
     }
 
+    // Assumption: Processes are already sorted according to Arrival Time
     unsigned int current_tick = 0;
 
     struct SensorTask *currTask = readyQueue->head->next;
