@@ -171,13 +171,13 @@ void sortByArrival(struct DoublyLinkedList *list) {
     struct SensorTask *currTask = list->head->next->next; // Starting from second node
  
     while (currTask != list->tail) {
-        struct SensorTask *j = currTask; // Storing the current Process
+        struct SensorTask *j = currTask; // j iterator is at currTask(2nd Task)
+        struct SensorTask *nextTask = currTask->next; // Storing the 3rd Task
 
         while (j->prev != list->head && j->at < j->prev->at) {
-            swapProcess(j, j->prev);
-            j = j->prev;
+            swapTask(j->prev, j); // (left, right)
         }
-        currTask = currTask->next; // Onto the next Process
+        currTask = nextTask; // Onto the next Process
     }
 }
 
@@ -194,7 +194,7 @@ void sortByBurst(struct DoublyLinkedList *list) {
         struct SensorTask *j = currTask;
 
         while (j->prev != list->head && j->bt < j->prev->bt) { // Checking by 'bt`
-            swapProcess(j, j->prev);
+            swapTask(j, j->prev);
             j = j->prev;
         }
         currTask = currTask->next;
