@@ -32,7 +32,8 @@ void test_fcfs (struct DoublyLinkedList *readyQueue) {
 void test_sort() {
     struct DoublyLinkedList *readyQueue = createList();
 
-    if(!readyQueue || checkEmptyList(readyQueue)) {
+    if(!readyQueue) {
+        printf("Memory Allocation for ReadyQueue has failed.\n");
         return;
     }
 
