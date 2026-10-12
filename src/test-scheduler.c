@@ -83,11 +83,11 @@ void displayGanttChart(struct DoublyLinkedList* readyQueue) {
     while (currTask != readyQueue->tail)  {// Iterate to the last
         unsigned int start_time = currTask-> ct - currTask->bt;
 
-        printf("[Tick %2u -> %2u] Executing %s (Burst: %2u)\n",
-        start_time,
-        currTask->ct,
+        printf("Task Name: [%s], Burst Time: %2u\nTick:[%2u -> %2u]\n\n",
         currTask->taskName,
-        currTask->bt
+        currTask->bt,
+        start_time,
+        currTask->ct
         );
         currTask = currTask->next;
     }
