@@ -35,22 +35,6 @@ struct DoublyLinkedList* intialize_tasks() {
     return readyQueue;
 }
 
-void run_fcfs(struct DoublyLinkedList *readyQueue) {
-    if (!readyQueue) {
-        printf("Memory Allocation for ReadyQueue has failed.\n");
-        return;
-    }
-    fcfs(readyQueue);
-}
-
-void run_sjf(struct DoublyLinkedList *readyQueue) {
-    if (!readyQueue) {
-        printf("Memory Allocation for ReadyQueue has failed.\n");
-        return;
-    }
-    sjf(readyQueue);
-}
-
 void displayGanttChart(struct DoublyLinkedList* readyQueue) {
     if (!readyQueue) {
         printf("Memory allocation for RQ has failed.\n");
@@ -98,26 +82,63 @@ void displayGanttChart(struct DoublyLinkedList* readyQueue) {
     printf("\n");
 }
 
-int main() {
+void run_fcfs() {
     struct DoublyLinkedList *readyQueue = intialize_tasks(); // Init the tasks
 
     if (!readyQueue) {
-        return -1;
+        printf("Memory Allocation for ReadyQueue has failed.\n");
+        return;
     }
 
-    printf("\nOS Scheduler and Visualizer\n\n");
     if (readyQueue->length != 0) {
+        // FCFS Algorithm
 
-        // SJF Algorithm
-        printf("SJF Algorithm:\n");
-        run_sjf(readyQueue);
+        printf("FCFS Algorithm:\n");
+        fcfs(readyQueue);
         sortByCompletion(readyQueue); // Sorti it by completion time after applying any algo
         displayGanttChart(readyQueue); // Only display when it is NOT empty
         printf("\n");
         sortByArrival(readyQueue);
         displayList(readyQueue);
     }
-    
+    else {
+        printf("Ready Queue is emoty.\n");
+    }
+
     readyQueue = destroyList(readyQueue);
+    return;
+}
+
+void run_sjf() {
+    struct DoublyLinkedList *readyQueue = intialize_tasks(); // Init the tasks
+
+    if (!readyQueue) {
+        printf("Memory Allocation for ReadyQueue has failed.\n");
+        return;
+    }
+
+    if (readyQueue->length != 0) {
+        // SJF Algorithm
+        printf("SJF Algorithm:\n");
+        sjf(readyQueue);
+        sortByCompletion(readyQueue); // Sorti it by completion time after applying any algo
+        displayGanttChart(readyQueue); // Only display when it is NOT empty
+        printf("\n");
+        sortByArrival(readyQueue);
+        displayList(readyQueue);
+    }
+    else {
+        printf("Ready Queue is emoty.\n");
+    }
+
+    readyQueue = destroyList(readyQueue);
+    return;
+}
+
+int main() {
+    printf("\nOS Scheduler and Visualizer\n\n");
+    run_fcfs();
+    printf("\n");
+    run_sjf();
     return 0;
 }
