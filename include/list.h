@@ -32,5 +32,6 @@ bool checkEmptyList(struct DoublyLinkedList*); // Helper function
 void swapProcess(struct SensorTask*, struct SensorTask*); // Helper function
 void sortByArrival(struct DoublyLinkedList*);
 void sortByBurst(struct DoublyLinkedList*);
+void sortByCompletion(struct DoublyLinkedList*);
 
 #endif
