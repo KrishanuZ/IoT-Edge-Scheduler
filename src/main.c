@@ -35,7 +35,7 @@ struct DoublyLinkedList* intialize_tasks() {
     return readyQueue;
 }
 
-void test_sjf(struct DoublyLinkedList *readyQueue) {
+void run_sjf(struct DoublyLinkedList *readyQueue) {
     if (!readyQueue) {
         printf("Memory Allocation for ReadyQueue has failed.\n");
         return;
@@ -88,19 +88,6 @@ void displayGanttChart(struct DoublyLinkedList* readyQueue) {
         currTask = currTask->next;
     }
     printf("\n");
-    
-    // while (currTask != readyQueue->tail)  {// Iterate to the last
-    //     unsigned int start_time = currTask-> ct - currTask->bt;
-
-    //     printf("Task Name: [%s], Burst Time: %2u\nTick:[%2u -> %2u ]\n\n",
-    //     currTask->taskName,
-    //     currTask->bt,
-    //     start_time,
-    //     currTask->ct
-    //     );
-    //     currTask = currTask->next;
-    // }
-    // printf("\n");
 }
 
 int main() {
