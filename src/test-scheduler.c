@@ -29,9 +29,6 @@ struct DoublyLinkedList* initializeTask() {
     push_back(readyQueue, p5);
     push_back(readyQueue, p6);
 
-    printf("\nProcesses inserted as per original sequence:\n");
-    displayList(readyQueue);
-
     return readyQueue;
 }
 
@@ -106,6 +103,9 @@ int main() {
         printf ("Memory allocation for readyQueue has failed.\n");
         return 1;
     }
+    
+    printf("\nProcesses inserted as per original sequence:\n");
+    displayList(readyQueue);
     
     // test_fcfs(readyQueue);
     test_sjf(readyQueue);
