@@ -70,6 +70,13 @@ void test_sort() {
     readyQueue = destroyList(readyQueue);
 }
 
+void printGanttChart(struct DoublyLinkedList* readyQueue) {
+    if (!readyQueue ||checkEmptyList(readyQueue)) {
+        printf("Memory allocation for RQ has failed or is empty.\n");
+        return;
+    }
+}
+
 int main() {
     /* struct DoublyLinkedList *readyQueue = initialize_process();
 
