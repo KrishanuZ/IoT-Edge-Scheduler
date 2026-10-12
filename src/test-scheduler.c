@@ -45,38 +45,12 @@ void test_fcfs (struct DoublyLinkedList *readyQueue) {
     displayList(readyQueue);
 }
 
-void test_sort() {
-    struct DoublyLinkedList *readyQueue = createList();
+void test_sort(struct DoublyLinkedList* readyQueue) {
 
     if(!readyQueue) {
         printf("Memory Allocation for ReadyQueue has failed.\n");
         return;
     }
-
-    struct SensorTask *p1 = createTask(1, "Task 1", 0, 1);
-    struct SensorTask *p2 = createTask(2, "Task 2", 2, 5);
-    struct SensorTask *p3 = createTask(3, "Task 3", 5, 1);
-    struct SensorTask *p4 = createTask(4, "Task 4", 1, 2);
-    struct SensorTask *p5 = createTask(5, "Task 5", 4, 7);
-    struct SensorTask *p6 = createTask(6, "Task 6", 2, 1);
-
-    // Adding completion time:
-
-    push_back(readyQueue, p1);
-    push_back(readyQueue, p2);
-    push_back(readyQueue, p3);
-    push_back(readyQueue, p4);
-    push_back(readyQueue, p5);
-    push_back(readyQueue, p6);
-
-    printf("\nProcesses inserted as per original sequence:\n");
-    displayList(readyQueue);
-
-    if (!p1 || !p2 || !p3 || !p4 || !p5 || !p6) {
-        printf("Memory Allocation for Process has failed.\n");
-        return;
-    }
-
     printf("\nSorting by Arrival Time:\n");
     sortByArrival(readyQueue);
     displayList(readyQueue);
