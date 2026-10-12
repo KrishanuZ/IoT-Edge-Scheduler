@@ -112,6 +112,7 @@ int main() {
 
     if (readyQueue->length != 0) {
         test_sjf(readyQueue);
+        sortByCompletion(readyQueue); // Sorti it by completion time after applying any algo
         displayGanttChart(readyQueue); // Only display when it is NOT empty
     }
     
