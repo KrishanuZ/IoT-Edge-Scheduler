@@ -2,7 +2,7 @@
 
 * Uses **Scheduling Algorithms** to sort different processes according to their priority.
 * Outputs a textbook **Gantt Chart** to simulate the working of an OS.
-* Has been checked with `valgrind --lead-check=full /run.exe` to ensure no memory leaks. [CMakeLists](CMakeLists.txt)
+* Has been checked with `valgrind --leak-check=full /run.exe` to ensure no memory leaks. [CMakeLists](CMakeLists.txt)
 
 ## Data Structures Used
 
