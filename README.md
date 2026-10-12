@@ -2,9 +2,15 @@
 
 * Uses **Scheduling Algorithms** to sort different processes according to their priority.
 * Outputs a textbook **Gantt Chart** to simulate the working of an OS.
-* Has been checked with `valgrind--lead-check=full` to ensure no memory leaks. [Refer to:](CMakeLists.txt)
+* Has been checked with `valgrind--lead-check=full` to ensure no memory leaks. [CMakeLists](CMakeLists.txt)
 
 ## Data Structures Used
 
-* **SensorTask**: The **Node** allocated to each of the process. [Refer to:](01-SensorTask.md)
-* **ReadyQueue**: The **LinkedList** which holds all of the SensorTask(s). [Refer to:](02-ReadyQueue.md)
+* **SensorTask**: The **Node** allocated to each of the process. [SensorTask](docs/01-SensorTask.md)
+* **ReadyQueue**: The **LinkedList** which holds all of the SensorTask(s). [ReadyQueue](docs/02-ReadyQueue.md)
+
+## Scheduling Algorithms
+
+* **First Come First Serve**(**FCFS**): Pushes all the processes following the FCFS algorithm.
+* **Shortest Job First**(**SJF**): Pushes all the processes follwing thr SJF algorithm.
+* For more details: [Scheduling Algorithms](docs/04-Scheduling-Algorithms.md)
