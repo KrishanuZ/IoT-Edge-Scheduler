@@ -35,12 +35,22 @@ struct DoublyLinkedList* initializeTask() {
     return readyQueue;
 }
 
-void test_fcfs (struct DoublyLinkedList *readyQueue) {
-    if(!readyQueue || checkEmptyList(readyQueue)) {
+void test_fcfs(struct DoublyLinkedList *readyQueue) {
+    if (!readyQueue || checkEmptyList(readyQueue)) {
         return;
     }
 
     fcfs(readyQueue);
+
+    displayList(readyQueue);
+}
+
+void test_sjf(struct DoublyLinkedList *readyQueue) {
+    if (!readyQueue || checkEmptyList(readyQueue)) {
+        return;
+    }
+
+    sjf(readyQueue);
 
     displayList(readyQueue);
 }
@@ -66,7 +76,7 @@ void test_sort(struct DoublyLinkedList* readyQueue) {
     readyQueue = destroyList(readyQueue);
 }
 
-void printGanttChart(struct DoublyLinkedList* readyQueue) {
+void displayGanttChart(struct DoublyLinkedList* readyQueue) {
     if (!readyQueue ||checkEmptyList(readyQueue)) {
         printf("Memory allocation for RQ has failed or is empty.\n");
         return;
@@ -98,10 +108,10 @@ int main() {
     }
     
     // test_fcfs(readyQueue);
-    test_sjf
-    test_sort();
+    test_sjf(readyQueue);
+    displayGanttChart(readyQueue);
+    test_sort(readyQueue);
 
     // readyQueue = destroyList(readyQueue);
-    
     return 0;
 }
