@@ -35,6 +35,14 @@ struct DoublyLinkedList* intialize_tasks() {
     return readyQueue;
 }
 
+void run_fcfs(struct DoublyLinkedList *readyQueue) {
+    if (!readyQueue) {
+        printf("Memory Allocation for ReadyQueue has failed.\n");
+        return;
+    }
+    fcfs(readyQueue);
+}
+
 void run_sjf(struct DoublyLinkedList *readyQueue) {
     if (!readyQueue) {
         printf("Memory Allocation for ReadyQueue has failed.\n");
