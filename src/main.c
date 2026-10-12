@@ -35,6 +35,14 @@ struct DoublyLinkedList* intialize_tasks() {
     return readyQueue;
 }
 
+void test_sjf(struct DoublyLinkedList *readyQueue) {
+    if (!readyQueue) {
+        printf("Memory Allocation for ReadyQueue has failed.\n");
+        return;
+    }
+    sjf(readyQueue);
+}
+
 void displayGanttChart(struct DoublyLinkedList* readyQueue) {
     if (!readyQueue) {
         printf("Memory allocation for RQ has failed.\n");
@@ -61,9 +69,25 @@ void displayGanttChart(struct DoublyLinkedList* readyQueue) {
     }
     printf("\n");
 
+    // 3rd luneL Just the line(again)
+    printf("+");
+    for (size_t i = 0; i < len; i++) {
+        printf("--------+"); // <space>-T-A-S-K-<space>-<number>-<dandi>: 8 characters
+    }
+    printf("\n");
 
+    // 4th line: Now the ticks
+    currTask = readyQueue->head->next;
+    
+    unsigned int start_time = currTask->ct - currTask->bt;
+    printf("%-9u", start_time);
 
-
+    while (currTask != readyQueue->tail) {
+        unsigned int tick = currTask->ct;
+        printf("%-9u", tick);
+        currTask = currTask->next;
+    }
+    printf("\n");
     
     // while (currTask != readyQueue->tail)  {// Iterate to the last
     //     unsigned int start_time = currTask-> ct - currTask->bt;
@@ -87,9 +111,10 @@ int main() {
     }
 
     if (readyQueue->length != 0) {
+        test_sjf(readyQueue);
         displayGanttChart(readyQueue); // Only display when it is NOT empty
     }
-
+    
     readyQueue = destroyList(readyQueue);
     return 0;
 }
