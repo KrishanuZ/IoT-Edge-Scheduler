@@ -49,7 +49,15 @@ void displayGanttChart(struct DoublyLinkedList* readyQueue) {
     // The first line: Just the line
     printf("+");
     for (size_t i = 0; i < len; i++) {
-        printf("------+"); // T-A-S-K-<space>-<number>: 6 characters
+        printf("--------+"); // <space>-T-A-S-K-<space>-<number>-<dandi>: 8 characters
+    }
+    printf("\n");
+
+    // The 2nd line: Task Names
+    printf("|");
+    while (currTask != readyQueue->tail) {
+        printf (" %-6s |", currTask->taskName);
+        currTask = currTask->next;
     }
     printf("\n");
 
