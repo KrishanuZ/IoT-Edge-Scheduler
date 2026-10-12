@@ -81,7 +81,7 @@ void displayGanttChart(struct DoublyLinkedList* readyQueue) {
 
     struct SensorTask *currTask = readyQueue->head->next;
 
-    printf("Gantt Chart:\n");
+    printf("\nGantt Chart:\n");
     while (currTask != readyQueue->tail)  {// Iterate to the last
         unsigned int start_time = currTask-> ct - currTask->bt;
 
@@ -106,11 +106,12 @@ int main() {
     
     printf("\nProcesses inserted as per original sequence:\n");
     displayList(readyQueue);
-    
+
     // test_fcfs(readyQueue);
     test_sjf(readyQueue);
-    displayGanttChart(readyQueue);
     test_sort(readyQueue);
+
+    displayGanttChart(readyQueue);
 
     // readyQueue = destroyList(readyQueue);
     return 0;
