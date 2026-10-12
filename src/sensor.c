@@ -35,6 +35,29 @@ struct DoublyLinkedList* intialize_tasks() {
     return readyQueue;
 }
 
+void displayGanttChart(struct DoublyLinkedList* readyQueue) {
+    if (!readyQueue || checkEmptyList(readyQueue)) {
+        printf("Memory allocation for RQ has failed or is empty.\n");
+        return;
+    }
+
+    struct SensorTask *currTask = readyQueue->head->next;
+
+    printf("\nGantt Chart:\n");
+    while (currTask != readyQueue->tail)  {// Iterate to the last
+        unsigned int start_time = currTask-> ct - currTask->bt;
+
+        printf("Task Name: [%s], Burst Time: %2u\nTick:[%2u -> %2u ]\n\n",
+        currTask->taskName,
+        currTask->bt,
+        start_time,
+        currTask->ct
+        );
+        currTask = currTask->next;
+    }
+    printf("\n");
+}
+
 int main() {
     struct DoublyLinkedList *readyQueue = intialize_tasks(); // Init the tasks
 
