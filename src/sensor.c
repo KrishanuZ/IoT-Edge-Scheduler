@@ -36,26 +36,39 @@ struct DoublyLinkedList* intialize_tasks() {
 }
 
 void displayGanttChart(struct DoublyLinkedList* readyQueue) {
-    if (!readyQueue || checkEmptyList(readyQueue)) {
-        printf("Memory allocation for RQ has failed or is empty.\n");
+    if (!readyQueue) {
+        printf("Memory allocation for RQ has failed.\n");
         return;
     }
 
     struct SensorTask *currTask = readyQueue->head->next;
+    size_t len = readyQueue->length;
 
-    printf("\ncustom Gantt Chart:\n");
-    while (currTask != readyQueue->tail)  {// Iterate to the last
-        unsigned int start_time = currTask-> ct - currTask->bt;
+    printf("\nCustom Gantt Chart:\n");
 
-        printf("Task Name: [%s], Burst Time: %2u\nTick:[%2u -> %2u ]\n\n",
-        currTask->taskName,
-        currTask->bt,
-        start_time,
-        currTask->ct
-        );
-        currTask = currTask->next;
+    // The first line: Just the line
+    printf("+");
+    for (size_t i = 0; i < len; i++) {
+        printf("------+"); // T-A-S-K-<space>-<number>: 6 characters
     }
     printf("\n");
+
+
+
+
+    
+    // while (currTask != readyQueue->tail)  {// Iterate to the last
+    //     unsigned int start_time = currTask-> ct - currTask->bt;
+
+    //     printf("Task Name: [%s], Burst Time: %2u\nTick:[%2u -> %2u ]\n\n",
+    //     currTask->taskName,
+    //     currTask->bt,
+    //     start_time,
+    //     currTask->ct
+    //     );
+    //     currTask = currTask->next;
+    // }
+    // printf("\n");
 }
 
 int main() {
