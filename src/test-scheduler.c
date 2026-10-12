@@ -104,7 +104,7 @@ int main() {
     struct DoublyLinkedList* readyQueue = initializeTask();
     if (!readyQueue) {
         printf ("Memory allocation for readyQueue has failed.\n");
-        return;
+        return 1;
     }
     
     // test_fcfs(readyQueue);
