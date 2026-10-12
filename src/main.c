@@ -105,10 +105,17 @@ int main() {
         return -1;
     }
 
+    printf("\nOS Scheduler and Visualizer\n\n");
     if (readyQueue->length != 0) {
-        test_sjf(readyQueue);
+
+        // SJF Algorithm
+        printf("SJF Algorithm:\n");
+        run_sjf(readyQueue);
         sortByCompletion(readyQueue); // Sorti it by completion time after applying any algo
         displayGanttChart(readyQueue); // Only display when it is NOT empty
+        printf("\n");
+        sortByArrival(readyQueue);
+        displayList(readyQueue);
     }
     
     readyQueue = destroyList(readyQueue);
