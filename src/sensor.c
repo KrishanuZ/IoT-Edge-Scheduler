@@ -43,7 +43,7 @@ void displayGanttChart(struct DoublyLinkedList* readyQueue) {
 
     struct SensorTask *currTask = readyQueue->head->next;
 
-    printf("\nGantt Chart:\n");
+    printf("\ncustom Gantt Chart:\n");
     while (currTask != readyQueue->tail)  {// Iterate to the last
         unsigned int start_time = currTask-> ct - currTask->bt;
 
@@ -63,6 +63,10 @@ int main() {
 
     if (!readyQueue) {
         return -1;
+    }
+
+    if (readyQueue->length != 0) {
+        displayGanttChart(readyQueue); // Only display when it is NOT empty
     }
 
     readyQueue = destroyList(readyQueue);
