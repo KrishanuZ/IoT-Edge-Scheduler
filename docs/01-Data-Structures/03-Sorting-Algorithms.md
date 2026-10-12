@@ -44,3 +44,18 @@
       * **Input Space**: `O(1)`
       * **Auxilary Space**: `O(1)`
       * **Output Space**: `O(1)`
+
+3. ```c
+    void sortByCompletion(struct DoublyLinkedList*)
+    ```
+
+    * **Concept**: Sorts the list with respect to **Completion** using **Insertion Sort** algorithm.
+    * **Output**: None. Internally arranges the list in increasing order of **Completion Time**.
+    * **Time Complexity**:
+      * **Best Case**: `O(N)`
+      * **Average Case**: `O(N^2)`
+      * **Worst Case**: `O(N^2)`
+    * **Space Complexity**:
+      * **Input Space**: `O(1)`
+      * **Auxilary Space**: `O(1)`
+      * **Output Space**: `O(1)`
