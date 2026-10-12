@@ -200,3 +200,23 @@ void sortByBurst(struct DoublyLinkedList *list) {
         currTask = nextTask; // Onto the next Process
     }
 }
+
+void sortByCompletion(struct DoublyLinkedList *list) {
+    if (!list || checkEmptyList(list) || list->head->next == list->tail->prev) {
+        // No sorting when: pointer = NULL, list = empty, list has only one node
+        return;
+    }
+    
+     // Insertion Sort:
+    struct SensorTask *currTask = list->head->next->next; // Starting from second node
+ 
+    while (currTask != list->tail) {
+        struct SensorTask *j = currTask; // j iterator is at currTask(2nd Task)
+        struct SensorTask *nextTask = currTask->next; // Storing the 3rd Task
+
+        while (j->prev != list->head && j->ct < j->prev->ct) {
+            swapTask(j->prev, j); // (left, right)
+        }
+        currTask = nextTask; // Onto the next Process
+    }
+}
