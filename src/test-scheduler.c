@@ -70,6 +70,29 @@ void test_sort() {
     readyQueue = destroyList(readyQueue);
 }
 
+void printGanttChart(struct DoublyLinkedList* readyQueue) {
+    if (!readyQueue ||checkEmptyList(readyQueue)) {
+        printf("Memory allocation for RQ has failed or is empty.\n");
+        return;
+    }
+
+    struct SensorTask *currTask = readyQueue->head->next;
+
+    printf("Gantt Chart:\n");
+    while (currTask != readyQueue->tail)  {// Iterate to the last
+        unsigned int start_time = currTask-> ct - currTask->bt;
+
+        printf("[Tick %2u -> %2u] Executing %s (Burst: %2u)\n",
+        start_time,
+        currTask->ct,
+        currTask->taskName,
+        currTask->bt
+        );
+        currTask = currTask->next;
+    }
+    printf("\n");
+}
+
 int main() {
     // struct DoublyLinkedList *readyQueue = initialize_task();
 

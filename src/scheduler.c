@@ -1,11 +1,11 @@
 #include "scheduler.h"
+#include <limits.h>
 
 void fcfs(struct DoublyLinkedList *readyQueue) {
     if (!readyQueue || checkEmptyList(readyQueue)) {
         return;
     }
 
-    // Assumption: Processes are already sorted according to Arrival Time
     unsigned int current_tick = 0;
 
     struct SensorTask *currTask = readyQueue->head->next;
@@ -34,10 +34,41 @@ void sjf(struct DoublyLinkedList *readyQueue) {
 
     // Assumption: Processes are already sorted according to Arrival Time
     unsigned int current_tick = 0;
+    size_t completed_processes = 0;
+    size_t total_processes = readyQueue->length;
 
     if(current_tick < readyQueue->head->next->at) { // Skip to the first task
         current_tick += readyQueue->head->next->at;
     }
 
-    
+    // Since processes get priority by burst,
+    while (completed_processes != total_processes) {
+        struct SensorTask* currTask = readyQueue->head->next;
+        struct SensorTask *shortestTask = NULL; // We iterate and find the task
+        unsigned int min_burst_time = UINT_MAX; // Unsigned_INT MAX(Using it from <limits.h>)
+        
+        // Keep on iterating till tail
+        while (currTask != readyQueue->tail) {
+            if (currTask->at <= current_tick && currTask->ct == 0) { // If process has arrived and has not started
+
+                if (currTask->bt < min_burst_time) {
+                    min_burst_time = currTask->bt;
+                    shortestTask = currTask; // Officially the current Task is now the shortest one
+                }
+            }
+            currTask = currTask->next;
+        }
+
+        if (shortestTask != NULL) { // if there is actually a shortest Task
+            current_tick += shortestTask-> bt; // Allocate process
+            shortestTask->rt -= shortestTask->bt; // Preemption not allowe-ded
+            shortestTask->ct = current_tick;
+            shortestTask->tat = shortestTask->ct - shortestTask->at;
+            shortestTask->wt = shortestTask->tat - shortestTask->bt;
+            completed_processes++;
+        }
+        else {
+            current_tick++; // Idling
+        }
+    }
 }
