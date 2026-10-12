@@ -59,12 +59,16 @@ void test_sort() {
         return;
     }
 
-    printf("\nSorting By Arrival Time:\n");
+    printf("\nSorting by Arrival Time:\n");
     sortByArrival(readyQueue);
     displayList(readyQueue);
 
-    printf("\nSorting By Burst Time:\n");
+    printf("\nSorting by Burst Time:\n");
     sortByBurst(readyQueue);
+    displayList(readyQueue);
+
+    printf("\nSorting by Completion Time:\n");
+    sortByCompletion(readyQueue);
     displayList(readyQueue);
 
     readyQueue = destroyList(readyQueue);
