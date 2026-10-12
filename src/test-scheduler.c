@@ -69,8 +69,6 @@ void test_sort(struct DoublyLinkedList* readyQueue) {
     printf("\nSorting by Completion Time:\n");
     sortByCompletion(readyQueue);
     displayList(readyQueue);
-
-    readyQueue = destroyList(readyQueue);
 }
 
 void displayGanttChart(struct DoublyLinkedList* readyQueue) {
@@ -113,6 +111,6 @@ int main() {
 
     displayGanttChart(readyQueue);
 
-    // readyQueue = destroyList(readyQueue);
+    readyQueue = destroyList(readyQueue);
     return 0;
 }
