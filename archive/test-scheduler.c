@@ -32,6 +32,25 @@ struct DoublyLinkedList* initializeTask() {
     return readyQueue;
 }
 
+void test_sort(struct DoublyLinkedList* readyQueue) {
+
+    if(!readyQueue) {
+        printf("Memory Allocation for ReadyQueue has failed.\n");
+        return;
+    }
+    printf("\nSorting by Arrival Time:\n");
+    sortByArrival(readyQueue);
+    displayList(readyQueue);
+
+    printf("\nSorting by Burst Time:\n");
+    sortByBurst(readyQueue);
+    displayList(readyQueue);
+
+    printf("\nSorting by Completion Time:\n");
+    sortByCompletion(readyQueue);
+    displayList(readyQueue);
+}
+
 void test_fcfs(struct DoublyLinkedList *readyQueue) {
     if (!readyQueue || checkEmptyList(readyQueue)) {
         return;
@@ -49,25 +68,6 @@ void test_sjf(struct DoublyLinkedList *readyQueue) {
 
     sjf(readyQueue);
 
-    displayList(readyQueue);
-}
-
-void test_sort(struct DoublyLinkedList* readyQueue) {
-
-    if(!readyQueue) {
-        printf("Memory Allocation for ReadyQueue has failed.\n");
-        return;
-    }
-    printf("\nSorting by Arrival Time:\n");
-    sortByArrival(readyQueue);
-    displayList(readyQueue);
-
-    printf("\nSorting by Burst Time:\n");
-    sortByBurst(readyQueue);
-    displayList(readyQueue);
-
-    printf("\nSorting by Completion Time:\n");
-    sortByCompletion(readyQueue);
     displayList(readyQueue);
 }
 
