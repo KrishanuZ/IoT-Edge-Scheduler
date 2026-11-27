@@ -72,3 +72,53 @@ void sjf(struct DoublyLinkedList *readyQueue) {
         }
     }
 }
+
+void srtf(struct DoublyLinkedList *readyQueue) {
+    if (!readyQueue || readyQueue->length == 0) {
+        return;
+    }
+
+    unsigned int curr_tick = 0;
+    size_t completed = 0;
+    size_t total_processes = readyQueue->length;
+
+    // Assumption: All processes are sorted by arrival time
+    while (completed != total_processes) {
+
+        if (curr_tick < readyQueue->head->next->at) {
+        curr_tick = readyQueue->head->next->at;
+        }
+        
+        struct SensorTask *shortest = NULL;
+        unsigned int shortestTime = INT_MAX;
+        struct SensorTask *currTask = readyQueue->head->next;
+
+        // Scroll through the list to find shortest bt at curr_tick
+        while (currTask != readyQueue->tail) {
+            if (currTask->at <= curr_tick && currTask->rt > 0 && currTask->rt < shortestTime) {
+                /*
+                Conditions: 
+                Arrival time <= curr tick: Task has just arrived or was waiting
+                The Task has not finished(rt>0)
+                Is the shortest Task
+                */
+                shortest = currTask;
+                shortestTime = currTask->rt;
+                currTask = currTask->next;
+            }
+        }
+
+        // shortest time grabbed, execute it for one tick
+        curr_tick++;
+        shortest->rt--;
+        
+        if (shortest->rt == 0) {
+            completed++;
+            
+            // Update metrics
+            shortest->ct = curr_tick;
+            shortest->tat = shortest->ct - shortest->at;
+            shortest->wt = shortest->tat - shortest->bt;
+        }
+    }
+}
