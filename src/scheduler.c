@@ -1,6 +1,8 @@
 #include "scheduler.h"
 #include <limits.h>
 
+#define default_timeQuantum 2
+
 void fcfs(struct DoublyLinkedList *readyQueue) {
     if (!readyQueue || checkEmptyList(readyQueue)) {
         return;
@@ -120,6 +122,35 @@ void srtf(struct DoublyLinkedList *readyQueue) {
             shortest->ct = curr_tick;
             shortest->tat = shortest->ct - shortest->at;
             shortest->wt = shortest->tat - shortest->bt;
+        }
+        currTask = currTask->next;
+    }
+}
+
+void rr(struct DoublyLinkedList *readyQueue, unsigned int timeQuantum) {
+
+    if (!readyQueue || readyQueue->length == 0) return;
+    unsigned int tq = (timeQuantum == 0) ? default_timeQuantum : timeQuantum;
+
+    unsigned int curr_tick = 0;
+    unsigned int completed = 0;
+    unsigned int total_processes = readyQueue->length;
+
+    // Assumption: All processes are sorted wrt Arrival Time
+    while (completed != total_processes) {
+        struct SensorTask* currTask = readyQueue->head->next;
+
+        if (curr_tick < currTask->at) {
+            curr_tick = currTask->at;
+        }
+
+        currTask->rt -= 2;
+        curr_tick += 2;
+        
+        if (currTask-> rt == 0) {
+            currTask->ct = curr_tick;
+            currTask->tat = currTask->ct - currTask->at;
+            currTask->wt = currTask->tat - currTask->bt;
         }
         currTask = currTask->next;
     }
