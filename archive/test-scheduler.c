@@ -124,8 +124,6 @@ int main() {
     
     printf("\nTesting SRTF:\n");
     test_srtf(readyQueue);
-    displayList(readyQueue);
-
 
     readyQueue = destroyList(readyQueue);
     return 0;
