@@ -71,6 +71,17 @@ void test_sort(struct DoublyLinkedList* readyQueue) {
     displayList(readyQueue);
 }
 
+void test_srtf(struct DoublyLinkedList *readyQueue) {
+    if (!readyQueue) {
+        printf("Memory allocation for ReadyQueue has failed.\n");
+        return;
+    }
+
+    sortByArrival(readyQueue);
+    srtf(readyQueue);
+    displayList(readyQueue);
+}
+
 void displayGanttChart(struct DoublyLinkedList* readyQueue) {
     if (!readyQueue ||checkEmptyList(readyQueue)) {
         printf("Memory allocation for RQ has failed or is empty.\n");
@@ -105,11 +116,16 @@ int main() {
     printf("\nProcesses inserted as per original sequence:\n");
     displayList(readyQueue);
 
-    // test_fcfs(readyQueue);
-    test_sjf(readyQueue);
-    test_sort(readyQueue);
+    //test_sort(readyQueue);
 
-    displayGanttChart(readyQueue);
+    //displayGanttChart(readyQueue);
+    // test_fcfs(readyQueue);
+    // test_sjf(readyQueue);
+    
+    printf("\nTesting SRTF:\n");
+    test_srtf(readyQueue);
+    displayList(readyQueue);
+
 
     readyQueue = destroyList(readyQueue);
     return 0;
