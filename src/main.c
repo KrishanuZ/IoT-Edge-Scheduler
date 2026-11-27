@@ -3,7 +3,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-struct DoublyLinkedList* intialize_tasks() {
+struct DoublyLinkedList* initialize_tasks() {
     struct DoublyLinkedList *readyQueue = createList();
 
     if (!readyQueue) { // Safety Check: 1
@@ -83,7 +83,7 @@ void displayGanttChart(struct DoublyLinkedList* readyQueue) {
 }
 
 void run_fcfs() {
-    struct DoublyLinkedList *readyQueue = intialize_tasks(); // Init the tasks
+    struct DoublyLinkedList *readyQueue = initialize_tasks(); // Init the tasks
 
     if (!readyQueue) {
         printf("Memory Allocation for ReadyQueue has failed.\n");
@@ -110,7 +110,7 @@ void run_fcfs() {
 }
 
 void run_sjf() {
-    struct DoublyLinkedList *readyQueue = intialize_tasks(); // Init the tasks
+    struct DoublyLinkedList *readyQueue = initialize_tasks(); // Init the tasks
 
     if (!readyQueue) {
         printf("Memory Allocation for ReadyQueue has failed.\n");
