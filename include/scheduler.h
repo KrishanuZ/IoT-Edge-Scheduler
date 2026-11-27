@@ -7,5 +7,6 @@
 void fcfs(struct DoublyLinkedList*);
 void sjf(struct DoublyLinkedList*);
 void srtf(struct DoublyLinkedList*);
+void rr(struct DoublyLinkedList*, unsigned int);
 
 #endif
