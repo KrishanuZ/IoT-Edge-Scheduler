@@ -85,15 +85,11 @@ void srtf(struct DoublyLinkedList *readyQueue) {
     // Assumption: All processes are sorted by arrival time
     while (completed != total_processes) {
 
-        if (curr_tick < readyQueue->head->next->at) {
-        curr_tick = readyQueue->head->next->at;
-        }
-        
+        struct SensorTask *currTask = readyQueue->head->next;
         struct SensorTask *shortest = NULL;
         unsigned int shortestTime = INT_MAX;
-        struct SensorTask *currTask = readyQueue->head->next;
 
-        // Scroll through the list to find shortest bt at curr_tick
+        // Scroll through the list to find shortest burst time at 'curr_tick'
         while (currTask != readyQueue->tail) {
             if (currTask->at <= curr_tick && currTask->rt > 0 && currTask->rt < shortestTime) {
                 /*
@@ -104,8 +100,13 @@ void srtf(struct DoublyLinkedList *readyQueue) {
                 */
                 shortest = currTask;
                 shortestTime = currTask->rt;
-                currTask = currTask->next;
             }
+            currTask = currTask->next;
+        }
+
+        if (!shortest) { // CPU idle
+            curr_tick++;
+            continue;
         }
 
         // shortest time grabbed, execute it for one tick
@@ -120,5 +121,6 @@ void srtf(struct DoublyLinkedList *readyQueue) {
             shortest->tat = shortest->ct - shortest->at;
             shortest->wt = shortest->tat - shortest->bt;
         }
+        currTask = currTask->next;
     }
 }
