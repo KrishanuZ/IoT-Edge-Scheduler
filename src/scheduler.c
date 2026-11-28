@@ -129,7 +129,9 @@ void srtf(struct DoublyLinkedList *readyQueue) {
 
 void rr(struct DoublyLinkedList *readyQueue, unsigned int timeQuantum) {
 
-    if (!readyQueue || readyQueue->length == 0) return;
+    if (!readyQueue || readyQueue->length == 0) {
+        return;
+    }
     unsigned int tq = (timeQuantum == 0) ? default_timeQuantum : timeQuantum;
 
     unsigned int curr_tick = 0;
@@ -137,21 +139,38 @@ void rr(struct DoublyLinkedList *readyQueue, unsigned int timeQuantum) {
     unsigned int total_processes = readyQueue->length;
 
     // Assumption: All processes are sorted wrt Arrival Time
-    while (completed != total_processes) {
-        struct SensorTask* currTask = readyQueue->head->next;
+    struct SensorTask* currTask = readyQueue->head->next;
 
-        if (curr_tick < currTask->at) {
+    while (completed != total_processes) {
+        
+        if (curr_tick < currTask->at) { // If SensorTask has not arrived yet
             curr_tick = currTask->at;
         }
 
-        currTask->rt -= 2;
-        curr_tick += 2;
-        
-        if (currTask-> rt == 0) {
-            currTask->ct = curr_tick;
-            currTask->tat = currTask->ct - currTask->at;
-            currTask->wt = currTask->tat - currTask->bt;
+        // Only execute process if not complete
+        if (currTask->rt > 0) {
+
+            if (currTask->rt >= tq) {
+                currTask->rt -= tq;
+                curr_tick += tq;
+            }
+            else { // If timeQuantum is greater than remaining burst time
+                curr_tick += currTask->rt;
+                currTask->rt = 0;
+            }
+            
+            // Update metrics as soon the process finishes
+            if (currTask-> rt == 0) {
+                currTask->ct = curr_tick;
+                currTask->tat = currTask->ct - currTask->at;
+                currTask->wt = currTask->tat - currTask->bt;
+                completed++;
+            }
         }
         currTask = currTask->next;
+
+        if (currTask == readyQueue->tail) {
+            currTask = readyQueue->head->next;
+        }
     }
 }
