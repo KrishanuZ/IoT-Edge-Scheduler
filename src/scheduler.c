@@ -125,6 +125,26 @@ void srtf(struct DoublyLinkedList *readyQueue) {
     }
 }
 
+// Static helpers for Round-Robin
+static struct SensorTask* detach_front(struct DoublyLinkedList* readyQueue) {
+    if (!readyQueue || readyQueue->length == 0) {
+        return NULL;
+    }
+
+    // Grab the node first
+    struct SensorTask* node = readyQueue->head->next;
+    // Update the new 'first' SensorTask
+    readyQueue->head->next = node->next;
+    node->next->prev = readyQueue->head;
+
+    // Removing stale ptrs
+    node->next = NULL;
+    node->prev = NULL;
+
+    readyQueue->length--;
+    return node;
+}
+
 #define default_timeQuantum 2
 
 void rr(struct DoublyLinkedList *readyQueue, unsigned int timeQuantum) {
