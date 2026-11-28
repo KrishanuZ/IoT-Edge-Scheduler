@@ -147,7 +147,7 @@ static struct SensorTask* detach_front(struct DoublyLinkedList* list) {
 
 static void attach_back(struct DoublyLinkedList* readyQueue, struct SensorTask* node) {
 
-    if (!node || !readyQueue || readyQueue->length == 0) {
+    if (!node || !readyQueue) {
         return;
     }
 
