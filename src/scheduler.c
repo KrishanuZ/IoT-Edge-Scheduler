@@ -1,8 +1,6 @@
 #include "scheduler.h"
 #include <limits.h>
 
-#define default_timeQuantum 2
-
 void fcfs(struct DoublyLinkedList *readyQueue) {
     if (!readyQueue || checkEmptyList(readyQueue)) {
         return;
@@ -126,6 +124,8 @@ void srtf(struct DoublyLinkedList *readyQueue) {
         currTask = currTask->next;
     }
 }
+
+#define default_timeQuantum 2
 
 void rr(struct DoublyLinkedList *readyQueue, unsigned int timeQuantum) {
 
