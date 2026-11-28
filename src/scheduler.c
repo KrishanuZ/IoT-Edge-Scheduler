@@ -145,21 +145,21 @@ static struct SensorTask* detach_front(struct DoublyLinkedList* list) {
     return node;
 }
 
-static void attach_back(struct DoublyLinkedList* readyQueue, struct SensorTask* node) {
+static void attach_back(struct DoublyLinkedList* list, struct SensorTask* node) {
 
-    if (!node || !readyQueue) {
+    if (!node || !list) {
         return;
     }
 
-    struct SensorTask* lastNode = readyQueue->tail->prev;
+    struct SensorTask* lastNode = list->tail->prev;
 
     lastNode->next = node;
     node->prev = lastNode;
 
-    node->next = readyQueue->tail;
-    readyQueue->tail->prev = node;
+    node->next = list->tail;
+    list->tail->prev = node;
 
-    readyQueue->length++;
+    list->length++;
 }
 
 #define default_timeQuantum 2
