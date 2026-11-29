@@ -101,8 +101,6 @@ void run_fcfs(struct DoublyLinkedList* readyQueue) {
 
     printf("FCFS Algorithm:\n");
     fcfs(readyQueue);
-    sortByCompletion(readyQueue);
-    return;
 }
 
 void run_sjf(struct DoublyLinkedList* readyQueue) {
@@ -113,30 +111,73 @@ void run_sjf(struct DoublyLinkedList* readyQueue) {
 
     printf("\nSJF Algorithm:\n");
     sjf(readyQueue);
-    sortByCompletion(readyQueue);
-    return;
 }
 
 void run_srtf(struct DoublyLinkedList* readyQueue) {
     if (!readyQueue) {
-        printf("Memory Allocation for ReadyQueue has failed.\n");
+        printf("Pointer passing has failed.\n");
         return;
     }
 
     printf("\nSRTF Algorithm:\n");
     srtf(readyQueue);
-    sortByCompletion(readyQueue);
-    displayList(readyQueue);
-    displayGanttChart(readyQueue);
 }
 
 int main() {
-    printf("\nOS Scheduler and Visualizer\n\n");
-    
-    struct DoublyLinkedList *readyQueue = initialize_tasks();
-    sortByArrival(readyQueue);
-    run_srtf(readyQueue);
+    printf("\nOS Scheduler:\n\n");
 
-    readyQueue = destroyTasks(readyQueue);
+    struct DoublyLinkedList *readyQueue = initialize_tasks();
+
+    do {
+        printf("1. FCFS Algorithm.\n");
+        printf("2. SJF Algorithm.\n");
+        printf("3. SRTF Algorithm.\n");
+        printf("0. Exit.\n");
+
+        printf("\nEnter Choice:\n");
+
+        unsigned int choice;
+        scanf("%u", &choice);
+
+        printf("\n\n");
+
+        if (choice != 0) {
+            sortByArrival(readyQueue); // Only spend CPU cycles if choice != exit
+        }
+
+        switch(choice) {
+            case 1:
+                run_fcfs(readyQueue);
+                break;
+            
+            case 2:
+                run_sjf(readyQueue);
+                break;
+            
+            case 3:
+                run_srtf(readyQueue);
+                break;
+
+            case 0:
+                printf("Exiting the program.\n");
+                readyQueue = destroyTasks(readyQueue);
+                break;
+
+            default:
+                printf("Invalid Choice.\n");
+        }
+
+
+        sortByCompletion(readyQueue);
+        printf("\n\nTime Metrics:\n");
+        displayList(readyQueue);
+        printf("\n\nCustom Gantt Chart:\n");
+        displayGanttChart(readyQueue);
+    } while(true);
+
+    if (!readyQueue) {
+        readyQueue = destroyTasks(readyQueue);
+    }
+
     return 0;
 }
