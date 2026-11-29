@@ -155,11 +155,7 @@ void run_rr(struct DoublyLinkedList* readyQueue) {
 int main() {
     printf("\nOS Scheduler:\n\n");
 
-    struct DoublyLinkedList *readyQueue = initialize_tasks();
-
-    if (!readyQueue) {
-        return;
-    }
+    struct DoublyLinkedList *readyQueue = NULL;
 
     do {
         printf("1. FCFS Algorithm.\n");
@@ -173,17 +169,32 @@ int main() {
         unsigned int choice;
         if (scanf("%u", &choice) != 1) {
             printf("Invalid Input. Enter a number.\n");
-            int c;
-            while ((c = getchar() != '\n' && c != EOF)) {} // Flushes bad input
+            int c;  
+            while ((c = getchar()) != '\n' && c != EOF) {} // Flushes bad input
             choice = 99; // Keeps loop alive
             continue;
         }
 
         printf("\n\n");
 
-        if (choice != 0) {
-            sortByArrival(readyQueue); // Only spend CPU cycles if choice != exit
+        if (choice == 0) {
+            printf("Exiting the program.\n\n");
+            break; // Early exit
         }
+
+        if (choice > 4) {
+            printf("Invalid Input.\n");
+            continue; // Skip loop on invalid input
+        }
+
+        if (!readyQueue) {
+            readyQueue = initialize_tasks();
+            if (!readyQueue) {
+            return 1;
+            }
+        }
+
+        sortByArrival(readyQueue);
 
         switch(choice) {
             case 1:
@@ -201,23 +212,14 @@ int main() {
             case 4:
                 run_rr(readyQueue);
                 break;
-
-            case 0:
-                printf("Exiting the program.\n");
-                readyQueue = destroyTasks(readyQueue);
-                break;
-
-            default:
-                printf("Invalid Choice.\n");
         }
-
 
         sortByCompletion(readyQueue);
         printf("\n\nTime Metrics:\n");
         displayList(readyQueue);
-        printf("\n\nCustom Gantt Chart:\n");
         displayGanttChart(readyQueue);
         resetTasks(readyQueue);
+
     } while(true);
 
     if (readyQueue) {
