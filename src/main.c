@@ -35,6 +35,16 @@ struct DoublyLinkedList* initialize_tasks() {
     return readyQueue;
 }
 
+struct DoublyLinkedList* destroyTasks(struct DoublyLinkedList* readyQueue) {
+
+    if (!readyQueue) {
+        printf("Pointer passing has failed.\n");
+        return NULL;
+    }
+    readyQueue = destroyList(readyQueue);
+    return NULL;
+}
+
 void displayGanttChart(struct DoublyLinkedList* readyQueue) {
     if (!readyQueue) {
         printf("Memory allocation for RQ has failed.\n");
@@ -157,5 +167,7 @@ int main() {
     struct DoublyLinkedList *readyQueue = initialize_tasks();
 
     run_srtf(readyQueue);
+
+    readyQueue = destroyTasks(readyQueue);
     return 0;
 }
