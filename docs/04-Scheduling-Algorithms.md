@@ -35,3 +35,40 @@
     * **Output**: None.(Internal Rewiring)
     * **Time Complexity**: O($\!\left(\sum \lceil \text{BT}_i / timeQuantum \rceil\right)$) [Zero linear scans]
     * **Space Complexity**: `O(1)`
+
+## Elaboration on `rr()`
+
+* **Round-Robin** function uses two static helper functions:
+
+ ```c
+ static struct SensorTask* detach_front(struct DoublyLinkedList* list)
+ ```
+
+* **Concept**: Detaches the first node.
+* **Output**: `struct SensorTask*`
+* **Time Complexity**: `O(1)` (Pointer Rewiring)
+* **Space Complexity**:
+  * **Input Space**: `O(1)`
+  * **Auxiliary Space**: `O(1)`
+  * **Output Space**: `O(1)`
+
+ ```c
+static void attach_back(struct DoublyLinkedList* list, struct SensorTask* node)
+ ```
+
+* **Concept**: Attaches the node at the end of the list.
+* **Output**: None.
+* **Time Complexity**: `O(1)` (Pointer rewiring)
+* **Space Complexity**:
+  * **Input Space**: `O(1)`
+  * **Auxiliary Space**: `O(1)`
+  * **Output Space**: `O(1)`
+
+---
+
+* Two queues directly allocated on system stack: `activeQueue` and `doneQueue`, saving expensive memory allocations on heap.
+* Using `detach_front()` and `attach_back()` leads to `O(1)` pointer re-wiring instead of linear scans.
+* Using `doneQueue` at the end to splice it back to `readyQueue`(the original pointer) in `O(1)` time.
+* Zero failure. Using `malloc()`(via `createList()`) can fail and return `NULL`. If one of the queue fails, rollback code has to be written for cleanup.
+* Dummy queues live in the active stack frame and are reclaimed when `rr()` finishes.
+* Using `static` functions, **gcc** compiler can directly inline them at the top of the call, withoout the linker throwing an error.
