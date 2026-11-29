@@ -35,6 +35,22 @@ struct DoublyLinkedList* initialize_tasks() {
     return readyQueue;
 }
 
+void resetTasks(struct DoublyLinkedList* readyQueue) {
+    if (!readyQueue) {
+        printf("Pointer passing has failed.\n");
+        return;
+    }
+
+    struct SensorTask *curr = readyQueue->head->next;
+    while (curr != readyQueue->tail) {
+        curr->rt = curr->bt;
+        curr->ct = 0;
+        curr->tat = 0;
+        curr->wt = 0;
+        curr = curr->next;
+    }
+}
+
 struct DoublyLinkedList* destroyTasks(struct DoublyLinkedList* readyQueue) {
 
     if (!readyQueue) {
@@ -175,7 +191,7 @@ int main() {
             case 4:
                 run_rr(readyQueue);
                 break;
-                
+
             case 0:
                 printf("Exiting the program.\n");
                 readyQueue = destroyTasks(readyQueue);
