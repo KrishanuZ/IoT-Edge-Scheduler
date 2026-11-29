@@ -194,6 +194,11 @@ int main() {
             }
         }
 
+        if (readyQueue->length == 0) {
+            printf("The Queue is empty. Exiting...\n\n");
+            return;
+        }
+
         sortByArrival(readyQueue);
 
         switch(choice) {
