@@ -20,6 +20,12 @@ struct DoublyLinkedList* initialize_tasks() {
 
     if (!p1 || !p2 || !p3 || !p4 || !p5 || !p6) { // Safety Check: 2
         printf("Memory Allocation for Process has failed.\n");
+        free(p1);
+        free(p2);
+        free(p3);
+        free(p4);
+        free(p5);
+        free(p6);
         destroyList(readyQueue);
         return NULL;
     }
