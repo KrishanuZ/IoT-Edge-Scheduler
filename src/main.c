@@ -61,14 +61,14 @@ void displayGanttChart(struct DoublyLinkedList* readyQueue) {
     }
     printf("\n");
 
-    // 3rd luneL Just the line(again)
+    // 3rd line: Just the line(again)
     printf("+");
     for (size_t i = 0; i < len; i++) {
         printf("--------+"); // <space>-T-A-S-K-<space>-<number>-<dandi>: 8 characters
     }
     printf("\n");
 
-    // 4th line: Now the ticks
+    // 4th line: Now the ticks: Loop through all tasks
     currTask = readyQueue->head->next;
     
     unsigned int start_time = currTask->ct - currTask->bt;
