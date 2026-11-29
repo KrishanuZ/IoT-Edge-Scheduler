@@ -69,6 +69,6 @@ static void attach_back(struct DoublyLinkedList* list, struct SensorTask* node)
 * Two queues directly allocated on system stack: `activeQueue` and `doneQueue`, saving expensive memory allocations on heap.
 * Using `detach_front()` and `attach_back()` leads to `O(1)` pointer re-wiring instead of linear scans.
 * Using `doneQueue` at the end to splice it back to `readyQueue`(the original pointer) in `O(1)` time.
-* Zero failure. Using `malloc()`(via `createList()`) can fail and return `NULL`. If one of the queue fails, rollback code has to be written for cleanup.
+* Zero failure. Using `malloc()` (via `createList()`) can fail and return `NULL`. If one of the queues fail, rollback code has to be written for cleanup.
 * Dummy queues live in the active stack frame and are reclaimed when `rr()` finishes.
-* Using `static` functions, **gcc** compiler can directly inline them at the top of the call, withoout the linker throwing an error.
+* Using `static` functions, **gcc** compiler can directly inline them at the call site, without the linker throwing an error.
