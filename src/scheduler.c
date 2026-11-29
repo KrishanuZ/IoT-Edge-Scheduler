@@ -172,42 +172,83 @@ void rr(struct DoublyLinkedList *readyQueue, unsigned int timeQuantum) {
     unsigned int tq = (timeQuantum == 0) ? default_timeQuantum : timeQuantum;
 
     unsigned int curr_tick = 0;
-    unsigned int completed = 0;
-    unsigned int total_processes = readyQueue->length;
+   
+    // Two queues, working on auxiliary space: activeQueue and doneQueue
+    // Works directly on system stack: 
+    /*
+    Rule: Before rr() finishes, splice the chian back onto readyQueue heap sentinels
+    else pointers will be pointing at dead stack mem
+    */
 
-    // Assumption: All processes are sorted wrt Arrival Time
-    struct SensorTask* currTask = readyQueue->head->next;
+    // activeQueue:
+    struct SensorTask activeHead = {0}, activeTail = {0};
+    activeHead.next = &activeTail;
+    activeTail.prev = &activeHead;
 
-    while (completed != total_processes) {
-        
-        if (curr_tick < currTask->at) { // If SensorTask has not arrived yet
-            curr_tick = currTask->at;
+    struct DoublyLinkedList activeQueue = {
+        .head = &activeHead,
+        .tail = &activeTail,
+        .length = 0
+    };
+
+    // doneQueue
+    struct SensorTask doneHead = {0}, doneTail = {0};
+    doneHead.next = &doneTail;
+    doneTail.prev = &doneHead;
+    struct DoublyLinkedList doneQueue = {
+        .head = &doneHead,
+        .tail = &doneTail,
+        .length = 0
+    };
+
+    // Assumption: readyQueue arrives with sorted AT
+
+    while (readyQueue->length > 0 || activeQueue.length > 0) {
+        // Detach all tasks one by one
+        while (readyQueue->length > 0 && readyQueue->head->next->at <= curr_tick) {
+            attach_back(&activeQueue, detach_front(readyQueue)); // Detach from RQ and attach to AQ
         }
 
-        // Only execute process if not complete
-        if (currTask->rt > 0) {
-
-            if (currTask->rt >= tq) {
-                currTask->rt -= tq;
-                curr_tick += tq;
-            }
-            else { // If timeQuantum is greater than remaining burst time
-                curr_tick += currTask->rt;
-                currTask->rt = 0;
-            }
-            
-            // Update metrics as soon the process finishes
-            if (currTask-> rt == 0) {
-                currTask->ct = curr_tick;
-                currTask->tat = currTask->ct - currTask->at;
-                currTask->wt = currTask->tat - currTask->bt;
-                completed++;
-            }
+        if (activeQueue.length == 0) { // Skip(idle) to next process, if activeQueue is empty
+            curr_tick = readyQueue->head->next->at;
+            continue;
         }
-        currTask = currTask->next;
 
-        if (currTask == readyQueue->tail) {
-            currTask = readyQueue->head->next;
+        struct SensorTask *curr = detach_front(&activeQueue);
+        unsigned int run_time = (curr->rt >= tq) ? tq : curr->rt; // Guard when RT < tq
+        curr->rt -= run_time;
+        curr_tick += run_time;
+
+        // Enqueue tasks to activeQueue after 'Time Quantum' ticks
+        while (readyQueue->length > 0 && readyQueue->head->next->at <= curr_tick) {
+            attach_back(&activeQueue, detach_front(readyQueue));
         }
+
+        if (curr->rt == 0) {
+            // Update metics
+            curr->ct = curr_tick;
+            curr->tat = curr->ct - curr->at;
+            curr->wt = curr->tat - curr->bt;
+            attach_back(&doneQueue, curr); // Once done goes to doneQueue(as per the name suggests)
+        }
+        else {
+            attach_back(&activeQueue, curr); // If still left for processing, goes back to readyQueue
+        }
+    }
+
+    // O(1) splice: Connecting chains of doneQueue to readyQueue
+    if (doneQueue.length > 0) {
+        struct SensorTask *first = doneQueue.head->next;
+        struct SensorTask *last = doneQueue.tail->prev;
+
+        // Bandage the first node
+        readyQueue->head->next = first;
+        first->prev = readyQueue->head;
+
+        // Bandage the last node
+        readyQueue->tail->prev = last;
+        last->next = readyQueue->tail;
+
+        readyQueue->length = doneQueue.length;
     }
 }
