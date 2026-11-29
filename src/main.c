@@ -135,10 +135,27 @@ void run_sjf() {
     return;
 }
 
+void run_srtf(struct DoublyLinkedList* readyQueue) {
+    if (!readyQueue) {
+        printf("Memory Allocation for ReadyQueue has failed.\n");
+        return;
+    }
+    printf("\nSRTF Algorithm:\n");
+    sortByArrival(readyQueue);
+    srtf(readyQueue);
+    printf("\n");
+    sortByCompletion(readyQueue);
+    displayList(readyQueue);
+    displayGanttChart(readyQueue);
+}
+
 int main() {
     printf("\nOS Scheduler and Visualizer\n\n");
-    run_fcfs();
-    printf("\n");
-    run_sjf();
+    // run_fcfs();
+    // printf("\n");
+    // run_sjf();
+    struct DoublyLinkedList *readyQueue = initialize_tasks();
+
+    run_srtf(readyQueue);
     return 0;
 }
