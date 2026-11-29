@@ -101,6 +101,7 @@ void test_rr(struct DoublyLinkedList* readyQueue) {
     }
 
     sortByArrival(readyQueue);
+    printf("\n Time quantum for testing: 3\n");
     rr(readyQueue, 3);
     displayList(readyQueue);
 }
