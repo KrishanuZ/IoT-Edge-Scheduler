@@ -26,3 +26,12 @@
     * **Output**: None.
     * **Time Complexity**: `O(T N)` [T stands for Tick] (Outer loop enforces completion of all tasks, inner loop proceeds the task tick by tick)
     * **Space Complexity**: `O(1)`
+
+4. ```c
+    void rr(struct DoublyLinkedList* readyQueue, unsigned int timeQuantum)
+    ```
+
+    * **Concept**: Round Robin(RR) algorithm, preempting at every `timeQuantum` ticks.
+    * **Output**: None.(Internal Rewiring)
+    * **Time Complexity**: O($\!\left(\sum \lceil \text{BT}_i / timeQuantum \rceil\right)$) [Zero linear scans]
+    * **Space Complexity**: `O(1)`
