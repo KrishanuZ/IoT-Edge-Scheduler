@@ -157,6 +157,10 @@ int main() {
 
     struct DoublyLinkedList *readyQueue = initialize_tasks();
 
+    if (!readyQueue) {
+        return;
+    }
+
     do {
         printf("1. FCFS Algorithm.\n");
         printf("2. SJF Algorithm.\n");
@@ -167,7 +171,13 @@ int main() {
         printf("\nEnter Choice:\n");
 
         unsigned int choice;
-        scanf("%u", &choice);
+        if (scanf("%u", &choice) != 1) {
+            printf("Invalid Input. Enter a number.\n");
+            int c;
+            while ((c = getchar() != '\n' && c != EOF)) {} // Flushes bad input
+            choice = 99; // Keeps loop alive
+            continue;
+        }
 
         printf("\n\n");
 
@@ -207,9 +217,10 @@ int main() {
         displayList(readyQueue);
         printf("\n\nCustom Gantt Chart:\n");
         displayGanttChart(readyQueue);
+        resetTasks(readyQueue);
     } while(true);
 
-    if (!readyQueue) {
+    if (readyQueue) {
         readyQueue = destroyTasks(readyQueue);
     }
 
