@@ -47,7 +47,7 @@ struct DoublyLinkedList* destroyTasks(struct DoublyLinkedList* readyQueue) {
 
 void displayGanttChart(struct DoublyLinkedList* readyQueue) {
     if (!readyQueue) {
-        printf("Memory allocation for RQ has failed.\n");
+        printf("Pointer passing has failed.\n");
         return;
     }
 
@@ -92,56 +92,28 @@ void displayGanttChart(struct DoublyLinkedList* readyQueue) {
     printf("\n");
 }
 
-void run_fcfs() {
-    struct DoublyLinkedList *readyQueue = initialize_tasks(); // Init the tasks
+void run_fcfs(struct DoublyLinkedList* readyQueue) {
 
     if (!readyQueue) {
-        printf("Memory Allocation for ReadyQueue has failed.\n");
+        printf("Pointer passing has failed.\n");
         return;
     }
 
-    if (readyQueue->length != 0) {
-        // FCFS Algorithm
-
-        printf("FCFS Algorithm:\n");
-        fcfs(readyQueue);
-        sortByCompletion(readyQueue); // Sorti it by completion time after applying any algo
-        displayGanttChart(readyQueue); // Only display when it is NOT empty
-        printf("\n");
-        sortByArrival(readyQueue);
-        displayList(readyQueue);
-    }
-    else {
-        printf("Ready Queue is emoty.\n");
-    }
-
-    readyQueue = destroyList(readyQueue);
+    printf("FCFS Algorithm:\n");
+    fcfs(readyQueue);
+    sortByCompletion(readyQueue);
     return;
 }
 
-void run_sjf() {
-    struct DoublyLinkedList *readyQueue = initialize_tasks(); // Init the tasks
-
+void run_sjf(struct DoublyLinkedList* readyQueue) {
     if (!readyQueue) {
-        printf("Memory Allocation for ReadyQueue has failed.\n");
+        printf("Pointer passing has failed.\n");
         return;
     }
 
-    if (readyQueue->length != 0) {
-        // SJF Algorithm
-        printf("SJF Algorithm:\n");
-        sjf(readyQueue);
-        sortByCompletion(readyQueue); // Sorti it by completion time after applying any algo
-        displayGanttChart(readyQueue); // Only display when it is NOT empty
-        printf("\n");
-        sortByArrival(readyQueue);
-        displayList(readyQueue);
-    }
-    else {
-        printf("Ready Queue is emoty.\n");
-    }
-
-    readyQueue = destroyList(readyQueue);
+    printf("\nSJF Algorithm:\n");
+    sjf(readyQueue);
+    sortByCompletion(readyQueue);
     return;
 }
 
@@ -150,10 +122,9 @@ void run_srtf(struct DoublyLinkedList* readyQueue) {
         printf("Memory Allocation for ReadyQueue has failed.\n");
         return;
     }
+
     printf("\nSRTF Algorithm:\n");
-    sortByArrival(readyQueue);
     srtf(readyQueue);
-    printf("\n");
     sortByCompletion(readyQueue);
     displayList(readyQueue);
     displayGanttChart(readyQueue);
@@ -161,11 +132,9 @@ void run_srtf(struct DoublyLinkedList* readyQueue) {
 
 int main() {
     printf("\nOS Scheduler and Visualizer\n\n");
-    // run_fcfs();
-    // printf("\n");
-    // run_sjf();
+    
     struct DoublyLinkedList *readyQueue = initialize_tasks();
-
+    sortByArrival(readyQueue);
     run_srtf(readyQueue);
 
     readyQueue = destroyTasks(readyQueue);
