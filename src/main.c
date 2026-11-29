@@ -123,6 +123,19 @@ void run_srtf(struct DoublyLinkedList* readyQueue) {
     srtf(readyQueue);
 }
 
+void run_rr(struct DoublyLinkedList* readyQueue) {
+    if (!readyQueue) {
+        printf("Pointer passing has failed.\n");
+        return;
+    }
+    unsigned int timeQuantum;
+    printf("Enter time Quantum:\n");
+    scanf("%u", &timeQuantum);
+
+    printf("\nRR Algorithm:\n");
+    rr(readyQueue, timeQuantum);
+}
+
 int main() {
     printf("\nOS Scheduler:\n\n");
 
@@ -132,6 +145,7 @@ int main() {
         printf("1. FCFS Algorithm.\n");
         printf("2. SJF Algorithm.\n");
         printf("3. SRTF Algorithm.\n");
+        printf("4. RR Algorithm.\n");
         printf("0. Exit.\n");
 
         printf("\nEnter Choice:\n");
@@ -157,7 +171,11 @@ int main() {
             case 3:
                 run_srtf(readyQueue);
                 break;
-
+            
+            case 4:
+                run_rr(readyQueue);
+                break;
+                
             case 0:
                 printf("Exiting the program.\n");
                 readyQueue = destroyTasks(readyQueue);
