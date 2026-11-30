@@ -1,4 +1,4 @@
-# Scheduling Algorithms
+# **SCHEDULING ALGORITHMS**
 
 1. ```c
     void fcfs(struct DoublyLinkedList *readyQueue)
