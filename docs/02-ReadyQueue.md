@@ -23,7 +23,7 @@ struct DoublyLinkedList {
     * **Time Complexity**: `O(1)`
     * **Space Complexity**:
       * **Input Space**: `O(1)`
-      * **Auxilary Space**: `O(1)`
+      * **Auxiliary Space**: `O(1)`
       * **Output Space**: `O(1)`
 
 2. ```c
@@ -35,7 +35,7 @@ struct DoublyLinkedList {
     * **Time Complexity**: `O(1)`
     * **Space Complexity**:
       * **Input Space**: `O(1)`
-      * **Auxilary Space**: `O(1)`
+      * **Auxiliary Space**: `O(1)`
       * **Output Space**: `O(1)`
 
 3. ```c
@@ -47,7 +47,7 @@ struct DoublyLinkedList {
    * **Time Complexity**: `O(1)`
    * **Space Complexity**:
      * **Input Space**: `O(1)`
-     * **Auxilary Space**: `O(1)`
+     * **Auxiliary Space**: `O(1)`
      * **Output Space**: `O(1)`
 
 4. ```c
@@ -59,7 +59,7 @@ struct DoublyLinkedList {
    * **Time Complexity**: `O(1)`
    * **Space Complexity**:
      * **Input Space**: `O(1)`
-     * **Auxilary Space**: `O(1)`
+     * **Auxiliary Space**: `O(1)`
      * **Output Space**: `O(1)`
 
 5. ```c
@@ -71,7 +71,7 @@ struct DoublyLinkedList {
    * **Time Complexity**: `O(1)`
    * **Space Complexity**:
      * **Input Space**: `O(1)`
-     * **Auxilary Space**: `O(1)`
+     * **Auxiliary Space**: `O(1)`
      * **Output Space**: `O(1)`
 
 6. ```c
@@ -83,7 +83,7 @@ struct DoublyLinkedList {
    * **Time Complexity**: `O(N)`
    * **Space Complexity**:
      * **Input Space**: `O(1)`
-     * **Auxilary Space**: `O(1)`
+     * **Auxiliary Space**: `O(1)`
      * **Output Space**: `O(1)`
 
 7. ```c
@@ -95,5 +95,5 @@ struct DoublyLinkedList {
    * **Time Complexity**: `O(N)`
    * **Space Complexity**:
      * **Input Space**: `O(1)`
-     * **Auxilary Space**: `O(1)`
+     * **Auxiliary Space**: `O(1)`
      * **Output Space**: `O(1)`
