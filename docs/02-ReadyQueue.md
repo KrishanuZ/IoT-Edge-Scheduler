@@ -12,13 +12,13 @@ struct DoublyLinkedList {
 
 * **Concept**: **head** and **tail** pointers are dynamically allocated Sentinel Nodes to eliminate `NULL` pointer edge cases.
 
-### Core functions
+### CORE FUNCTIONS
 
 1. ```c
     struct DoublyLinkedList *createList()
    ```
 
-    * **Concept**: Allocates memory to a double ended queue of type `DoublyLinkedList` consisting of structures of type `SensorTask`.
+    * **Concept**: Allocates memory to a double ended queue of type `DoublyLinkedList` consisting of structures of type `SensorTask`.(no tasks allocated)
     * **Output**: Returns a pointer to a struct of type `DoublyLinkedList`.
     * **Time Complexity**: `O(1)`
     * **Space Complexity**:
@@ -78,7 +78,7 @@ struct DoublyLinkedList {
     struct DoublyLinkedList *destroyList(struct DoublyLinkedList*)
    ```
 
-   * **Concept**: Traverses and de-allocates all the `SensorTask` sequentially.
+   * **Concept**: frees all SensorTask nodes, the dummy `head`/`tail` sentinels, and the list struct itself,preventing dangling pointers.
    * **Output**: Returns a **NULL** pointer.
    * **Time Complexity**: `O(N)`
    * **Space Complexity**:
