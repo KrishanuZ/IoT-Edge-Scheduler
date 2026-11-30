@@ -2,7 +2,7 @@
 
 * Uses **Scheduling Algorithms** to sort different processes according to their priority.
 * Outputs a textbook **Gantt Chart** to simulate the working of an OS.
-* Has been checked with `valgrind --leak-check=full /run.exe` to ensure no memory leaks. [CMakeLists](CMakeLists.txt)
+* Has been checked with `valgrind --leak-check=full ./run.exe` to ensure no memory leaks. [CMakeLists](CMakeLists.txt)
 
 ## Data Structures Used
 
@@ -12,5 +12,6 @@
 ## Scheduling Algorithms
 
 * **First Come First Serve**(**FCFS**): Pushes all the processes following the FCFS algorithm.
-* **Shortest Job First**(**SJF**): Pushes all the processes follwing thr SJF algorithm.
+* **Shortest Job First**(**SJF**): Pushes all the processes follwing the SJF algorithm.
+* **Shortest Remaining Time First**(**SRTF**):
 * For more details: [Scheduling Algorithms](docs/04-Scheduling-Algorithms.md)
