@@ -11,12 +11,12 @@ struct DoublyLinkedList* initialize_tasks() {
         return NULL;
     }
 
-    struct SensorTask *p1 = createTask(1, "Task 1", 0, 1);
-    struct SensorTask *p2 = createTask(2, "Task 2", 2, 5);
-    struct SensorTask *p3 = createTask(3, "Task 3", 5, 1);
-    struct SensorTask *p4 = createTask(4, "Task 4", 1, 2);
-    struct SensorTask *p5 = createTask(5, "Task 5", 4, 7);
-    struct SensorTask *p6 = createTask(6, "Task 6", 2, 1);
+    struct SensorTask *p1 = createTask(1, "Task 1", 0, 9);
+    struct SensorTask *p2 = createTask(2, "Task 2", 2, 3);
+    struct SensorTask *p3 = createTask(3, "Task 3", 5, 2);
+    struct SensorTask *p4 = createTask(4, "Task 4", 1, 5);
+    struct SensorTask *p5 = createTask(5, "Task 5", 6, 6);
+    struct SensorTask *p6 = createTask(6, "Task 6", 3, 1);
 
     if (!p1 || !p2 || !p3 || !p4 || !p5 || !p6) { // Safety Check: 2
         printf("Memory Allocation for Process has failed.\n");
