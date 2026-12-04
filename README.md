@@ -38,3 +38,23 @@ cmake --build .
 ## HEAP SUMMARY
 
 ![HEAP SUMMARY](images/06-Valgrind-Heap-Summary.png)
+
+---
+
+### **Results**
+
+#### FCFS
+
+![FCFS](images/02-FCFS-Output.png)
+
+#### SJF
+
+![SJF](images/03-SJF-Output.png)
+
+#### SRTF
+
+![SRTF](images/04-SRTF-Output.png)
+
+#### RR
+
+![RR](images/05-RR-Output.png)
