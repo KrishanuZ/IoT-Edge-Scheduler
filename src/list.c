@@ -66,10 +66,7 @@ bool push_back(struct DoublyLinkedList *list, struct SensorTask *task) {
 }
 
 bool checkEmptyList(struct DoublyLinkedList *list) {
-    if (list->head->next == list->tail || !list) {
-        return true;
-    }
-    return false;
+    return !list || list->head->next == list->tail;
 }
 
 struct SensorTask *pop_front(struct DoublyLinkedList *list) {
