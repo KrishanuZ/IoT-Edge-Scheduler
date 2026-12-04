@@ -202,7 +202,7 @@ int main() {
 
         if (readyQueue->length == 0) {
             printf("The Queue is empty. Exiting...\n\n");
-            return;
+            return 0;
         }
 
         sortByArrival(readyQueue);
