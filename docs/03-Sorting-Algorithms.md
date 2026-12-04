@@ -1,8 +1,8 @@
 # Sorting
 
-## Sorting Algorithm Used: **Insertion Sort**
+## Algorithm Used: **Insertion Sort**
 
-### Helper function
+### Helper functions
 
   ```c
   void swapTask(struct SensorTask *a, struct SensorTask *b)
@@ -13,7 +13,7 @@
 * **Time Complexity**: `O(1)`
 * **Space Complexity**: `O(1)`
 
-### Core Functions
+### CORE FUNCTIONS
 
 1. ```c
     void sortByArrival(struct DoublyLinkedList*)

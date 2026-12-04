@@ -1,16 +1,34 @@
-# Scheduler
+# IoT Edge Scheduler
 
-* Uses **Scheduling Algorithms** to sort different processes according to their priority.
-* Outputs a textbook **Gantt Chart** to simulate the working of an OS.
-* Has been checked with `valgrind --leak-check=full /run.exe` to ensure no memory leaks. [CMakeLists](CMakeLists.txt)
+* Simulates OS CPU scheduling in C across FCFS, SJF, SRTF, and Round Robin.
+* Prints per-task time metrics (`CT`, `TAT`, `WT`) and an ASCII **Gantt Chart**.
+* Verified with `valgrind --leak-check=full ./run.exe`
 
 ## Data Structures Used
 
-* **SensorTask**: The **Node** allocated to each of the process. [SensorTask](docs/01-SensorTask.md)
-* **ReadyQueue**: The **LinkedList** which holds all of the SensorTask(s). [ReadyQueue](docs/02-ReadyQueue.md)
+* **SensorTask**: Node struct allocated for each process, holding task metrics and `prev`/`next` pointers. [SensorTask](docs/01-SensorTask.md)
+* **ReadyQueue**: Doubly linked list with dummy `head`/`tail` sentinels holding all `SensorTask` nodes. [ReadyQueue](docs/02-ReadyQueue.md)
 
 ## Scheduling Algorithms
 
-* **First Come First Serve**(**FCFS**): Pushes all the processes following the FCFS algorithm.
-* **Shortest Job First**(**SJF**): Pushes all the processes follwing thr SJF algorithm.
+* **First Come First Serve (FCFS)**: Executes processes strictly in arrival order (non-preemptive).
+* **Shortest Job First (SJF)**: Picks the arrived process with the smallest burst time (non-preemptive).
+* **Shortest Remaining Time First (SRTF)**: Preempts on each tick if an arrived process has a shorter remaining time.
+* **Round Robin (RR)**: Runs processes for a fixed time quantum using stack-allocated `activeQueue` and `doneQueue` sentinels with `O(1)` pointer rewiring and splicing (no extra `malloc`).
 * For more details: [Scheduling Algorithms](docs/04-Scheduling-Algorithms.md)
+
+## Build & Run
+
+Build config: [CMakeLists](CMakeLists.txt)
+
+```bash
+mkdir -p build && cd build
+cmake ..
+cmake --build .
+./run.exe
+```
+
+## Current Limitations (`v1.0.0`)
+
+* Tasks are hardcoded in `initialize_tasks()` inside `main.c`.
+* The Gantt chart prints tasks in completion order rather than individual preemption slices for SRTF and RR.
