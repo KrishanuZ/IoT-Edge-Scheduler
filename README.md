@@ -32,3 +32,9 @@ cmake --build .
 
 * Tasks are hardcoded in `initialize_tasks()` inside `main.c`.
 * The Gantt chart prints tasks in completion order rather than individual preemption slices for SRTF and RR.
+
+---
+
+## HEAP SUMMARY
+
+![HEAP SUMMARY](images/06-Valgrind-Heap-Summary.png)
