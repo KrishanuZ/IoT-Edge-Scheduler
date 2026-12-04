@@ -30,12 +30,12 @@ struct SensorTask {
 
     bool is_completed;
     
-    struct SensorTask *prev;
-    struct SensorTask *next;
+    struct SensorTask* prev;
+    struct SensorTask* next;
 };
 
 // Core Functions:
-struct SensorTask *createTask(pid_t, const char*, unsigned int, unsigned int);
-struct SensorTask *destroyTask(struct SensorTask*);
+struct SensorTask* createTask(pid_t, const char*, unsigned int, unsigned int);
+struct SensorTask* destroyTask(struct SensorTask*);
 
 #endif

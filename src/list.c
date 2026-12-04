@@ -5,8 +5,8 @@
 #include <unistd.h>
 #include <sys/types.h>
 
-struct DoublyLinkedList *createList() {
-    struct DoublyLinkedList *list = (struct DoublyLinkedList*)malloc(sizeof(struct DoublyLinkedList));
+struct DoublyLinkedList* createList() {
+    struct DoublyLinkedList* list = (struct DoublyLinkedList*)malloc(sizeof(struct DoublyLinkedList));
 
     if (!list) {
         return NULL;
@@ -29,7 +29,7 @@ struct DoublyLinkedList *createList() {
     return list;
 }
 
-bool push_front(struct DoublyLinkedList *list, struct SensorTask *task) {
+bool push_front(struct DoublyLinkedList* list, struct SensorTask* task) {
     if (!list || !task) {
         return false;
     }
@@ -47,7 +47,7 @@ bool push_front(struct DoublyLinkedList *list, struct SensorTask *task) {
     return true;
 }
 
-bool push_back(struct DoublyLinkedList *list, struct SensorTask *task) {
+bool push_back(struct DoublyLinkedList* list, struct SensorTask* task) {
     if (!list || !task) {
         return false;
     }
@@ -65,16 +65,16 @@ bool push_back(struct DoublyLinkedList *list, struct SensorTask *task) {
     return true;
 }
 
-bool checkEmptyList(struct DoublyLinkedList *list) {
+bool checkEmptyList(struct DoublyLinkedList* list) {
     return !list || list->head->next == list->tail;
 }
 
-struct SensorTask *pop_front(struct DoublyLinkedList *list) {
+struct SensorTask* pop_front(struct DoublyLinkedList* list) {
     if (!list || checkEmptyList(list)) {
         return NULL;
     }
     
-    struct SensorTask *poptask = list->head->next;
+    struct SensorTask* poptask = list->head->next;
 
     // Update links of neighbors
     list->head->next = poptask->next;
@@ -89,12 +89,12 @@ struct SensorTask *pop_front(struct DoublyLinkedList *list) {
     return poptask;
 }
 
-struct SensorTask *pop_back(struct DoublyLinkedList *list) {
+struct SensorTask* pop_back(struct DoublyLinkedList* list) {
     if (!list || checkEmptyList(list)) {
         return NULL;
     }
 
-    struct SensorTask *popTask = list->tail->prev;
+    struct SensorTask* popTask = list->tail->prev;
 
     // Update links of neighbors:
     list->tail->prev = popTask->prev;
@@ -109,7 +109,7 @@ struct SensorTask *pop_back(struct DoublyLinkedList *list) {
     return popTask;
 }
 
-struct DoublyLinkedList *destroyList(struct DoublyLinkedList* list) {
+struct DoublyLinkedList* destroyList(struct DoublyLinkedList* list) {
     if (!list) {
         return NULL;
     }
@@ -127,12 +127,12 @@ struct DoublyLinkedList *destroyList(struct DoublyLinkedList* list) {
     return NULL;
 }
 
-void displayList(struct DoublyLinkedList *list) {
+void displayList(struct DoublyLinkedList* list) {
     if(!list || checkEmptyList(list)) {
         return;
     }
 
-    struct SensorTask *currTask = list->head->next;
+    struct SensorTask* currTask = list->head->next;
 
     printf("Task ID | Task Name | Arrival Time | Burst Time | Completion Time | TurnAround Time | Waiting Time\n");
     while(currTask != list->tail) {
@@ -141,7 +141,7 @@ void displayList(struct DoublyLinkedList *list) {
     }
 }
 
-void swapTask(struct SensorTask *a, struct SensorTask *b) {
+void swapTask(struct SensorTask* a, struct SensorTask* b) {
     
     // Storing extreme bounds
     struct SensorTask* leftBound = a->prev;
@@ -158,18 +158,18 @@ void swapTask(struct SensorTask *a, struct SensorTask *b) {
     rightBound->prev = a;
 }
 
-void sortByArrival(struct DoublyLinkedList *list) {
+void sortByArrival(struct DoublyLinkedList* list) {
     if (!list || checkEmptyList(list) || list->head->next == list->tail->prev) {
         // No sorting when: pointer = NULL, list = empty, list has only one node 
         return;
     }
 
     // Insertion Sort:
-    struct SensorTask *currTask = list->head->next->next; // Starting from second node
+    struct SensorTask* currTask = list->head->next->next; // Starting from second node
  
     while (currTask != list->tail) {
-        struct SensorTask *j = currTask; // j iterator is at currTask(2nd Task)
-        struct SensorTask *nextTask = currTask->next; // Storing the 3rd Task
+        struct SensorTask* j = currTask; // j iterator is at currTask(2nd Task)
+        struct SensorTask* nextTask = currTask->next; // Storing the 3rd Task
 
         while (j->prev != list->head && j->at < j->prev->at) {
             swapTask(j->prev, j); // (left, right)
@@ -178,18 +178,18 @@ void sortByArrival(struct DoublyLinkedList *list) {
     }
 }
 
-void sortByBurst(struct DoublyLinkedList *list) {
+void sortByBurst(struct DoublyLinkedList* list) {
     if (!list || checkEmptyList(list) || list->head->next == list->tail->prev) {
         // No sorting when: pointer = NULL, list = empty, list has only one node
         return;
     }
     
      // Insertion Sort:
-    struct SensorTask *currTask = list->head->next->next; // Starting from second node
+    struct SensorTask* currTask = list->head->next->next; // Starting from second node
  
     while (currTask != list->tail) {
-        struct SensorTask *j = currTask; // j iterator is at currTask(2nd Task)
-        struct SensorTask *nextTask = currTask->next; // Storing the 3rd Task
+        struct SensorTask* j = currTask; // j iterator is at currTask(2nd Task)
+        struct SensorTask* nextTask = currTask->next; // Storing the 3rd Task
 
         while (j->prev != list->head && j->bt < j->prev->bt) {
             swapTask(j->prev, j); // (left, right)
@@ -198,18 +198,18 @@ void sortByBurst(struct DoublyLinkedList *list) {
     }
 }
 
-void sortByCompletion(struct DoublyLinkedList *list) {
+void sortByCompletion(struct DoublyLinkedList* list) {
     if (!list || checkEmptyList(list) || list->head->next == list->tail->prev) {
         // No sorting when: pointer = NULL, list = empty, list has only one node
         return;
     }
     
      // Insertion Sort:
-    struct SensorTask *currTask = list->head->next->next; // Starting from second node
+    struct SensorTask* currTask = list->head->next->next; // Starting from second node
  
     while (currTask != list->tail) {
-        struct SensorTask *j = currTask; // j iterator is at currTask(2nd Task)
-        struct SensorTask *nextTask = currTask->next; // Storing the 3rd Task
+        struct SensorTask* j = currTask; // j iterator is at currTask(2nd Task)
+        struct SensorTask* nextTask = currTask->next; // Storing the 3rd Task
 
         while (j->prev != list->head && j->ct < j->prev->ct) {
             swapTask(j->prev, j); // (left, right)
