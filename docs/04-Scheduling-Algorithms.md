@@ -35,6 +35,7 @@
     * **Output**: None.(Internal Rewiring)
     * **Time Complexity**: O($\!\left(\sum \lceil \text{BT}_i / timeQuantum \rceil\right)$) [Zero linear scans]
     * **Space Complexity**: `O(1)`
+    * **Note**: Default `timeQuantum` is set to **2**.
 
 ## Elaboration on `rr()`
 
