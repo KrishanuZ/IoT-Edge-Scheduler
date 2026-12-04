@@ -1,4 +1,4 @@
-# IoT Edge Scheduler
+# **IoT Edge Scheduler**
 
 * Simulates OS CPU scheduling in C across FCFS, SJF, SRTF, and Round Robin.
 * Prints per-task time metrics (`CT`, `TAT`, `WT`) and an ASCII **Gantt Chart**.
