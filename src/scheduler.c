@@ -1,14 +1,14 @@
 #include "scheduler.h"
 #include <limits.h>
 
-void fcfs(struct DoublyLinkedList *readyQueue) {
+void fcfs(struct DoublyLinkedList* readyQueue) {
     if (!readyQueue || checkEmptyList(readyQueue)) {
         return;
     }
 
     unsigned int current_tick = 0;
 
-    struct SensorTask *currTask = readyQueue->head->next;
+    struct SensorTask* currTask = readyQueue->head->next;
 
     while (currTask != readyQueue->tail) {
         if(current_tick < currTask->at) {
@@ -27,7 +27,7 @@ void fcfs(struct DoublyLinkedList *readyQueue) {
     }
 }
 
-void sjf(struct DoublyLinkedList *readyQueue) {
+void sjf(struct DoublyLinkedList* readyQueue) {
     if (!readyQueue || checkEmptyList(readyQueue)) { // Undefined vehavior/ Empty List
         return;
     }
@@ -44,7 +44,7 @@ void sjf(struct DoublyLinkedList *readyQueue) {
     // Since processes get priority by burst,
     while (completed_processes != total_processes) {
         struct SensorTask* currTask = readyQueue->head->next;
-        struct SensorTask *shortestTask = NULL; // We iterate and find the task
+        struct SensorTask* shortestTask = NULL; // We iterate and find the task
         unsigned int min_burst_time = UINT_MAX; // Unsigned_INT MAX(Using it from <limits.h>)
         
         // Keep on iterating till tail
@@ -73,7 +73,7 @@ void sjf(struct DoublyLinkedList *readyQueue) {
     }
 }
 
-void srtf(struct DoublyLinkedList *readyQueue) {
+void srtf(struct DoublyLinkedList* readyQueue) {
     if (!readyQueue || readyQueue->length == 0) {
         return;
     }
@@ -85,8 +85,8 @@ void srtf(struct DoublyLinkedList *readyQueue) {
     // Assumption: All processes are sorted by arrival time
     while (completed != total_processes) {
 
-        struct SensorTask *currTask = readyQueue->head->next;
-        struct SensorTask *shortest = NULL;
+        struct SensorTask* currTask = readyQueue->head->next;
+        struct SensorTask* shortest = NULL;
         unsigned int shortestTime = INT_MAX;
 
         // Scroll through the list to find shortest burst time at 'curr_tick'
@@ -164,7 +164,7 @@ static void attach_back(struct DoublyLinkedList* list, struct SensorTask* node) 
 
 #define default_timeQuantum 2
 
-void rr(struct DoublyLinkedList *readyQueue, unsigned int timeQuantum) {
+void rr(struct DoublyLinkedList* readyQueue, unsigned int timeQuantum) {
 
     if (!readyQueue || readyQueue->length == 0) {
         return;
@@ -214,7 +214,7 @@ void rr(struct DoublyLinkedList *readyQueue, unsigned int timeQuantum) {
             continue;
         }
 
-        struct SensorTask *curr = detach_front(&activeQueue);
+        struct SensorTask* curr = detach_front(&activeQueue);
         unsigned int run_time = (curr->rt >= tq) ? tq : curr->rt; // Guard when RT < tq
         curr->rt -= run_time;
         curr_tick += run_time;
@@ -238,8 +238,8 @@ void rr(struct DoublyLinkedList *readyQueue, unsigned int timeQuantum) {
 
     // O(1) splice: Connecting chains of doneQueue to readyQueue
     if (doneQueue.length > 0) {
-        struct SensorTask *first = doneQueue.head->next;
-        struct SensorTask *last = doneQueue.tail->prev;
+        struct SensorTask* first = doneQueue.head->next;
+        struct SensorTask* last = doneQueue.tail->prev;
 
         // Bandage the first node
         readyQueue->head->next = first;

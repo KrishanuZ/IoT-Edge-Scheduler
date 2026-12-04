@@ -1,7 +1,8 @@
 #include "scheduler.h"
-
 #include <stdio.h>
 
+
+// Task Initialization:
 struct DoublyLinkedList* initializeTask() {
     struct DoublyLinkedList *readyQueue = createList();
 
@@ -44,6 +45,8 @@ struct DoublyLinkedList* initializeTask() {
     return readyQueue;
 }
 
+
+
 void test_sort(struct DoublyLinkedList* readyQueue) {
 
     if(!readyQueue) {
@@ -63,6 +66,8 @@ void test_sort(struct DoublyLinkedList* readyQueue) {
     displayList(readyQueue);
 }
 
+
+// Algorithm Testing:
 void test_fcfs(struct DoublyLinkedList *readyQueue) {
     if (!readyQueue || checkEmptyList(readyQueue)) {
         return;
@@ -106,6 +111,9 @@ void test_rr(struct DoublyLinkedList* readyQueue) {
     displayList(readyQueue);
 }
 
+
+
+// Display Gantt:
 void displayGanttChart(struct DoublyLinkedList* readyQueue) {
     if (!readyQueue ||checkEmptyList(readyQueue)) {
         printf("Memory allocation for RQ has failed or is empty.\n");
@@ -129,6 +137,8 @@ void displayGanttChart(struct DoublyLinkedList* readyQueue) {
     printf("\n");
 }
 
+
+// Driver function
 int main() {
    
     struct DoublyLinkedList* readyQueue = initializeTask();
@@ -151,6 +161,7 @@ int main() {
 
     printf("\nTesting RR:\n");
     test_rr(readyQueue);
+    displayGanttChart(readyQueue);
 
     readyQueue = destroyList(readyQueue);
     return 0;
