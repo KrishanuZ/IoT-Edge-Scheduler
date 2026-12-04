@@ -150,9 +150,14 @@ void run_rr(struct DoublyLinkedList* readyQueue) {
         printf("Pointer passing has failed.\n");
         return;
     }
-    unsigned int timeQuantum;
-    printf("Enter time Quantum:\n");
-    scanf("%u", &timeQuantum);
+    unsigned int timeQuantum = 0;
+    printf("Enter Time Quantum(0 for default):\n");
+    if (scanf("%u", &timeQuantum) != 1) {
+        printf("Invalid input. Using default time quantum(tq = 2).\n");
+        int c;
+        while ((c = getchar()) != '\n' && c != EOF) {}
+        timeQuantum = 0;
+    }
 
     printf("\nRR Algorithm:\n");
     rr(readyQueue, timeQuantum);
