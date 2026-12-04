@@ -8,8 +8,8 @@
 
 // Struct:
 struct DoublyLinkedList {
-    struct SensorTask *head;
-    struct SensorTask *tail;
+    struct SensorTask* head;
+    struct SensorTask* tail;
 
     size_t length; // To track the length of the DLL
 };
@@ -17,13 +17,13 @@ struct DoublyLinkedList {
 // Core Functions for DLL:
 
 // CRUD:
-struct DoublyLinkedList *createList();
+struct DoublyLinkedList* createList();
 void displayList(struct DoublyLinkedList*);
 bool push_front(struct DoublyLinkedList*, struct SensorTask*);
 bool push_back(struct DoublyLinkedList*, struct SensorTask*);
-struct SensorTask *pop_front(struct DoublyLinkedList*);
-struct SensorTask *pop_back(struct DoublyLinkedList*);
-struct DoublyLinkedList *destroyList(struct DoublyLinkedList*);
+struct SensorTask* pop_front(struct DoublyLinkedList*);
+struct SensorTask* pop_back(struct DoublyLinkedList*);
+struct DoublyLinkedList* destroyList(struct DoublyLinkedList*);
 
 // Helper functions:
 bool checkEmptyList(struct DoublyLinkedList*); // Helper function

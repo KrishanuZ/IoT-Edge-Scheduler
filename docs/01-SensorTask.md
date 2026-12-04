@@ -5,56 +5,63 @@
 ```c
 struct SensorTask {
     pid_t tid;
-    char taskName[32]; 
-    unsigned int at;    
-    unsigned int bt;   
-    unsigned int ct;    
+    char taskName[32];
+    unsigned int at;
+    unsigned int bt;
+    unsigned int ct;
     unsigned int tat;
     unsigned int wt;
     unsigned int rt;
-    
+
     struct SensorTask *prev;
     struct SensorTask *next;
 };
 ```
 
-**Note**: Using `char taskName[32]` ensures no leak involving strings.
+**Note**: Embedding a fixed-size `char taskName[32]` buffer inside the struct avoids separate heap allocations for strings—freeing the node cleans up the name automatically with no leak surface.
 
 ---
 
 | Variable | Metric | Description |
 | :--- | :--- | :--- |
 | `tid` | Task ID | Unique ID assigned to a task. |
-| `taskName[32]` | Task Name | Stores the name of the task assigned. |
-| `at` | Arrival Time | The exact CPU tick when the process enters. |
-| `bt` | Burst Time | The number of CPU ticks requested by the process to complete its execution. |
-| `ct` | Completion Time | The exact CPU tick when the process exits the scheduler. |
-| `tat` | TurnAround Time | The number of ticks for which the process was inside the scheduler. `tat=ct-at` |
-| `wt` | Waiting Time | The number of CPU ticks for which the process was scheduled and was not using the resource. `wt=tat-bt` |
-| `rt` | Remaining Time | The number of ticks left for the process to execute. |
+| `taskName[32]` | Task Name | Fixed-size buffer storing the task's name. |
+| `at` | Arrival Time | Exact CPU tick when the process enters the scheduler. |
+| `bt` | Burst Time | Total CPU ticks required for the process to finish. |
+| `ct` | Completion Time | Exact CPU tick when the process finishes execution. |
+| `tat` | Turnaround Time | Total ticks spent in the scheduler (`tat = ct - at`). |
+| `wt` | Waiting Time | Total ticks spent waiting in the ready queue (`wt = tat - bt`). |
+| `rt` | Remaining Time | CPU ticks left before the process completes. |
+| `prev` | Previous Pointer | Pointer to the preceding `SensorTask` node in the list. |
+| `next` | Next Pointer | Pointer to the following `SensorTask` node in the list. |
 
 ### Core Functions
 
-1. ```c
-    struct Processtask *createTask(pid_t tid, unsigned int at, unsigned int bt)
-   ```
+#### 1. `createTask`
 
-    * **Concept**: Allocates memory to a process task using `malloc()`.
-    * **Output**: Returns a pointer to a struct of type `SensorTask`.
-    * **Time Complexity**: `O(1)`
-    * **Space Complexity**:
-        * **Input Space**: `O(1)`
-        * **Auxiliary Space**: `O(1)`
-        * **Output Space**: `O(1)`
+```c
+struct SensorTask *createTask(pid_t tid, const char *taskName, unsigned int at, unsigned int bt);
+```
 
-2. ```c
-    struct SensorTask *destroyTask(struct SensorTask *task)
-   ```
+* **Concept**: Allocates and initializes a `SensorTask` node on the heap using `malloc()`.
+* **Output**: Returns a pointer to the allocated `struct SensorTask` (or `NULL` on failure).
+* **Time Complexity**: `O(1)`
+* **Space Complexity**:
+  * **Input Space**: `O(1)`
+  * **Auxiliary Space**: `O(1)`
+  * **Output Space**: `O(1)`
 
-    * **Concept**: Deallocates the memory of a process task using `free()`.
-    * **Output**: Explicitly returns `NULL` pointer.
-    * **Time Complexity**: `O(1)`
-    * **Space Complexity**:
-        * **Input Space**: `O(1)`
-        * **Auxiliary Space**: `O(1)`
-        * **Output Space**: `O(1)`
+#### 2. `destroyTask`
+
+```c
+struct SensorTask *destroyTask(struct SensorTask *task);
+```
+
+* **Concept**: Deallocates a `SensorTask` node using `free()`.
+* **Output**: Explicitly returns `NULL` so the caller can prevent dangling pointers (`task = destroyTask(task);`).
+* **Time Complexity**: `O(1)`
+* **Space Complexity**:
+  * **Input Space**: `O(1)`
+  * **Auxiliary Space**: `O(1)`
+  * **Output Space**: `O(1)`
+  

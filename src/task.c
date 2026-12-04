@@ -2,8 +2,8 @@
 #include <string.h>
 #include "task.h"
 
-struct SensorTask *createTask(pid_t tid, const char *taskName, unsigned int at, unsigned int bt) {
-    struct SensorTask *newTask = (struct SensorTask *)malloc(sizeof(struct SensorTask));
+struct SensorTask* createTask(pid_t tid, const char* taskName, unsigned int at, unsigned int bt) {
+    struct SensorTask* newTask = (struct SensorTask*)malloc(sizeof(struct SensorTask));
 
     if (!newTask) {
         return NULL;
@@ -32,7 +32,7 @@ struct SensorTask *createTask(pid_t tid, const char *taskName, unsigned int at, 
     return newTask;
 }
 
-struct SensorTask *destroyTask(struct SensorTask *task) {
+struct SensorTask* destroyTask(struct SensorTask* task) {
 
     // Explicitly clear out the links
     task->prev = NULL;
